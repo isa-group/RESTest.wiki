@@ -1,3 +1,23 @@
+## Table of contents
+1. [Test configuration files](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#test-configuration-files)
+   1. [Generating a default test configuration file](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#generating-a-default-test-configuration-file)
+      1. [Filters](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#filters)
+1. [Parameter data generators](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#parameter-data-generators)
+   1. [InputValue](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#inputvalue)
+   1. [RandomInputValue](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#randominputvalue)
+   1. [RandomEnglishWord](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#randomenglishword)
+   1. RandomNumber
+   1. RandomDate
+   1. RandomRegExp
+   1. RandomBoolean
+   1. RandomObject
+   1. ObjectPerturbator
+   1. RandomString
+   1. BoundaryString
+   1. RandomBoundaryString
+   1. BoundaryNumber
+   1. RandomBoundaryNumber
+
 ## Test configuration files
 RESTest requires a test configuration file which describes the authentication data - if applicable -, the paths and the operations to be tested, and the data generators to be used for each parameter of these operations. We support query, path, header, body and form - both ``application/x-www-form-urlencoded`` and ``multipart/form-data`` - parameters.
 

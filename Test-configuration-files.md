@@ -6,8 +6,8 @@
    1. [InputValue](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#inputvalue)
    1. [RandomInputValue](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#randominputvalue)
    1. [RandomEnglishWord](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#randomenglishword)
-   1. RandomNumber
-   1. RandomDate
+   1. [RandomNumber](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#randomnumber)
+   1. [RandomDate](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#randomdate)
    1. RandomRegExp
    1. RandomBoolean
    1. RandomObject
@@ -223,6 +223,62 @@ testParameters:
             - name: maxWords
               values:
                 - 15
+...
+````
+### RandomNumber
+It generates a random number, which could be an integer or a floating-point number.
+#### Parameters
+* **type (required)**: the type of the number. Possible values are ``integer``, ``int32``, ``int64``, ``double``, ``number``, ``long`` or ``float``.
+* **min**: the minimum value that can be generated. Defaults to the minimum possible value of the number type.
+* **max**. the maximum value than can be generated. Defaults to the maximum possible value of the number type.
+#### Example
+````yaml
+...
+
+testParameters:
+      - name: amount
+        weight: 1
+        generator:
+          type: RandomNumber
+          genParameters:
+            - name: type
+              values:
+                - integer
+            - name: min
+              values:
+                - 1
+            - name: max
+              values:
+                - 20
+...
+````
+### RandomDate
+It generates a random date.
+#### Parameters
+You must not provide both **startDate** and **fromToday** parameters. If you provide both, the generator will only take into account the last one you supply.
+* **startDate**: specifies the minimum date that can be generated. The date format must be ``yyyy-MM-dd``. Defaults to ten years ago from today.
+* **endDate**: specifies the maximum date that can be generated. The date format must be ``yyyy-MM-dd``. Defaults to two years from today.
+* **fromToday**: a boolean to specify the start date - that is, the minimum date to be generated - as today's date. Defaults to ``false``.
+* **format**: the format of the dates to be generated. Defaults to ``yyyy-MM-dd HH:mm:ss``.
+#### Example
+````yaml
+...
+
+testParameters:
+      - name: birthDate
+        weight: 1
+        generator:
+          type: RandomDate
+          genParameters:
+            - name: fromToday
+              values:
+                - true
+            - name: endDate
+              values:
+                - 2025-03-01
+            - name: format
+              values:
+                - yyyy-MM-dd'T'HH:mm:ss'Z'
 ...
 ````
 ## Authorization

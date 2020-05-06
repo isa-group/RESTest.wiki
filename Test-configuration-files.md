@@ -17,7 +17,7 @@
    1. RandomBoundaryString
    1. BoundaryNumber
    1. RandomBoundaryNumber
-
+1. [Authorization](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#authorization)
 ## Test configuration files
 RESTest requires a test configuration file which describes the authentication data - if applicable -, the paths and the operations to be tested, and the data generators to be used for each parameter of these operations. We support query, path, header, body and form - both ``application/x-www-form-urlencoded`` and ``multipart/form-data`` - parameters.
 

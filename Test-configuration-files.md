@@ -48,9 +48,162 @@ TestConfigurationFilter playlistFilter = new TestConfigurationFilter();
 playlistFilter.setPath("/user/playlists");
 playlistFilter.addAllMethods();
 ````
+## Test configuration parameters
+This is the basic structure of a test configuration file:
+````yaml
+---
+auth:
+
+  # Authentication parameters
+
+testConfiguration:
+  testPaths:
+  - testPath: /endpoint/path
+    operations:
+    - operationId: getSomething
+      method: get
+      testParameters:
+      - name: parameter1
+        weight: 0.5
+        generator:
+
+          # Generator parameters
+
+      paramDependencies: null
+      expectedResponse: 200
+````
+* **auth**: an object that contains the authorization data. The [authorization section](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#authorization) describes the description of the parameters.
+* **testConfiguration**: this object contains the paths and the operations to be tested.
+  * **testPaths**: a list of the paths to be tested.
+  * **testPath**: the endpoint.
+  * **operations**: a list of the path operations to be tested.
+    * **operationId**: a unique ID which identifies the operation.
+    * **method**: the HTTP method of the operation (GET, POST, PUT, DELETE).
+    * **testParameters**: the list of the operation parameters.
+      * **name**: the name of the parameter.
+      * **weight**: it determines the frequency that this parameter is set in a request. A weight of 0 means it won't be used in any request, while a weight of 1 involves it will be used in every request.
+      * **generator**: an object that contains the parameter generator data. The [Parameter data generators](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#parameter-data-generators) section contains information of all the generators provided by RESTest.
+    * **paramDependencies**: deprecated.
+    * **expectedResponse**: deprecated.
 ## Parameter data generators
-WIP
-## Custom parameter data generators
-WIP
-## Authentication
+RESTest provides a set of generators which create parameter values for each API request. The test configuration file generator assigns a default generator for each parameter, but we strongly recommend to modify the setup of the generators and adapt it to meet your needs. These are the supplied generators:
+### InputValue
+This generator iterates a list of strings and provides them sequentially.
+#### Parameters
+* **values (required)**: the list of strings that will be iterated.
+#### Example
+````yaml
+...
+
+testParameters:
+      - name: cityCode
+        weight: 0.5
+        generator:
+          type: InputValue
+          genParameters:
+            - name: values
+              values:
+                - PAR
+                - OPO
+                - MAD
+                - BER
+                - NYC
+                - MEL
+
+...
+````
+### RandomInputValue
+It iterates a list of strings and provides them in a random order. You can specify the strings as a list of values or you can provide the path to a CSV file where you store the possible values. This generator supports strings and files as values; you have to provide the paths to the files you want to include in the generator.
+#### Parameters
+You can only provide either **values** or **csv**. If you provide both parameters, the generator will only take into account the last one you supply.
+* **values**: the list of strings - or the paths to the files - that will be iterated.
+* **csv**: the path to the CSV file where you store the values to be iterated.
+* **minValues**: In case the parameter accepts a list of values, you can specify a minimum of values to be included in the response. Defaults to 1.
+* **maxValues**: In case the parameter accepts a list of values, you can specify a maximum of values to be included in the response. Defaults to 1.
+* **separator**: In case the parameter accepts a list of values, you can specify the separator that delimits the values. Defaults to ','.
+#### Example 1: list of strings
+````yaml
+...
+
+testParameters:
+      - name: cityCode
+        weight: 0.5
+        generator:
+          type: RandomInputValue
+          genParameters:
+            - name: values
+              values:
+                - PAR
+                - OPO
+                - MAD
+                - BER
+                - NYC
+                - MEL
+
+...
+````
+#### Example 2: Parameter that accepts several values - CSV file
+````yaml
+...
+
+testParameters:
+      - name: cityCodes
+        weight: 0.5
+        generator:
+          type: RandomInputValue
+          genParameters:
+            - name: csv
+              values:
+                - 'src/resources/city-codes.csv'
+            - name: minValues
+              values:
+                - 2
+            - name: maxValues
+              values:
+                - 4
+            - name: separator
+              values:
+                - '-'
+...
+````
+#### Example 3: list of files
+````yaml
+...
+
+testParameters:
+      - name: image
+        weight: 0.5
+        generator:
+          type: RandomInputValue
+          genParameters:
+            - name: values
+              values:
+                - 'src/resources/image1.png'
+                - 'src/resources/image2.jpg'
+...
+````
+### RandomEnglishWord
+It generates a random word - or sentence - in English.
+#### Parameters
+* **minWords**: The minimum number of words to be generated. Defaults to 1.
+* **maxWords**: The maximum number of words to be generated. Defaults to 1.
+#### Example
+````yaml
+...
+
+testParameters:
+      - name: sentence
+        weight: 1
+        generator:
+          type: RandomEnglishWord
+          genParameters:
+            - name: minWords
+              values:
+                - 4
+            - name: maxWords
+              values:
+                - 15
+...
+````
+## Authorization
 WIP

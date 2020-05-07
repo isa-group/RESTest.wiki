@@ -306,7 +306,7 @@ You must not provide both **startDate** and **fromToday** parameters. If you pro
 ### RandomRegExp
 It generates random values that match a regular expression.
 #### Required parameters
-* **regExp (required)**: the regular expression that the generated values will match.
+* **regExp**: the regular expression that the generated values will match.
 #### Optional parameters
 * **minLength**: specifies the minimum length of a generated string. Defaults to 1.
 * **maxLength**: specifies the minimum length of a generated string. Defaults to 2<sup>31</sup> - 1.

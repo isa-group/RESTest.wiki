@@ -1,23 +1,23 @@
 ## Table of contents
-1. [Test configuration files](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#test-configuration-files)
-   1. [Generating a default test configuration file](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#generating-a-default-test-configuration-file)
-      1. [Filters](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#filters)
-1. [Parameter data generators](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#parameter-data-generators)
-   1. [InputValue](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#inputvalue)
-   1. [RandomInputValue](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#randominputvalue)
-   1. [RandomEnglishWord](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#randomenglishword)
-   1. [RandomNumber](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#randomnumber)
-   1. [RandomDate](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#randomdate)
-   1. RandomRegExp
-   1. RandomBoolean
-   1. RandomObject
+1. [Test configuration files](#test-configuration-files)
+   1. [Generating a default test configuration file](#generating-a-default-test-configuration-file)
+      1. [Filters](#filters)
+1. [Parameter data generators](#parameter-data-generators)
+   1. [InputValue](#inputvalue)
+   1. [RandomInputValue](#randominputvalue)
+   1. [RandomEnglishWord](#randomenglishword)
+   1. [RandomNumber](#randomnumber)
+   1. [RandomDate](#randomdate)
+   1. [RandomRegExp](#randomregexp)
+   1. [RandomBoolean](#randomboolean)
+   1. [RandomObject](#randomobject)
    1. ObjectPerturbator
    1. RandomString
    1. BoundaryString
    1. RandomBoundaryString
    1. BoundaryNumber
    1. RandomBoundaryNumber
-1. [Authorization](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#authorization)
+1. [Authorization](#authorization)
 ## Test configuration files
 RESTest requires a test configuration file which describes the authentication data - if applicable -, the paths and the operations to be tested, and the data generators to be used for each parameter of these operations. We support query, path, header, body and form - both ``application/x-www-form-urlencoded`` and ``multipart/form-data`` - parameters.
 
@@ -92,7 +92,7 @@ testConfiguration:
       paramDependencies: null
       expectedResponse: 200
 ````
-* **auth**: an object that contains the authorization data. The [authorization section](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#authorization) describes the description of the parameters.
+* **auth**: an object that contains the authorization data. The [authorization section](#authorization) describes the description of the parameters.
 * **testConfiguration**: this object contains the paths and the operations to be tested.
   * **testPaths**: a list of the paths to be tested.
   * **testPath**: the endpoint.
@@ -102,13 +102,13 @@ testConfiguration:
     * **testParameters**: the list of the operation parameters.
       * **name**: the name of the parameter.
       * **weight**: it determines the frequency that this parameter is set in a request. A weight of 0 means it won't be used in any request, while a weight of 1 involves it will be used in every request.
-      * **generator**: an object that contains the parameter generator data. The [Parameter data generators](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#parameter-data-generators) section contains information of all the generators provided by RESTest.
+      * **generator**: an object that contains the parameter generator data. The [Parameter data generators](#parameter-data-generators) section contains information of all the generators provided by RESTest.
     * **paramDependencies**: deprecated.
     * **expectedResponse**: deprecated.
 ## Parameter data generators
 RESTest provides a set of generators which create parameter values for each API request. The test configuration file generator assigns a default generator for each parameter, but we strongly recommend to modify the setup of the generators and adapt it to meet your needs. These are the supplied generators:
 ### InputValue
-This generator iterates a list of strings and provides them sequentially.
+This generator iterates a list of strings and provides those sequentially.
 #### Parameters
 * **values (required)**: the list of strings that will be iterated.
 #### Example
@@ -133,7 +133,7 @@ testParameters:
 ...
 ````
 ### RandomInputValue
-It iterates a list of strings and provides them in a random order. You can specify the strings as a list of values or you can provide the path to a CSV file where you store the possible values. This generator supports strings and files as values; you have to provide the paths to the files you want to include in the generator.
+It iterates a list of strings and provides those in a random order. You can specify the strings as a list of values or you can provide the path to a CSV file where you store the possible values. This generator supports strings and files as values; you have to provide the paths to the files you want to include in the generator.
 #### Parameters
 You can only provide either **values** or **csv**. If you provide both parameters, the generator will only take into account the last one you supply.
 * **values**: the list of strings - or the paths to the files - that will be iterated.
@@ -141,7 +141,7 @@ You can only provide either **values** or **csv**. If you provide both parameter
 * **minValues**: In case the parameter accepts a list of values, you can specify a minimum of values to be included in the response. Defaults to 1.
 * **maxValues**: In case the parameter accepts a list of values, you can specify a maximum of values to be included in the response. Defaults to 1.
 * **separator**: In case the parameter accepts a list of values, you can specify the separator that delimits the values. Defaults to ','.
-#### Example 1: list of strings
+#### Example 1 - List of strings
 ````yaml
 ...
 
@@ -162,7 +162,7 @@ testParameters:
 
 ...
 ````
-#### Example 2: Parameter that accepts several values - CSV file
+#### Example 2 - Parameter that accepts several values - CSV file
 ````yaml
 ...
 
@@ -186,7 +186,7 @@ testParameters:
                 - '-'
 ...
 ````
-#### Example 3: list of files
+#### Example 3 - List of files
 ````yaml
 ...
 
@@ -306,5 +306,117 @@ testParameters:
 It generates random boolean values.
 #### Parameters
 * **trueProbability**: sets the probability to generate a ``true`` value. It must be between 0 and 1. Defaults to 0,5.
+#### Example
+````yaml
+...
+
+testParameters:
+      - name: onlyMyPlaylists
+        weight: 0.5
+        generator:
+          type: RandomBoolean
+          genParameters: []
+...
+````
+### RandomObject
+From a given list of JSON objects, this generator provides one of those randomly.
+#### Parameters
+You must not provide both **values** and **files** parameters. If you provide both, the generator will only take into account the last one you supply.
+* **values**: the list of JSON objects that will be iterated. You must specify the objects in the `objectValues` parameter in YAML format - [see the example](#example-1---list-of-values) -.
+* **files**: a list of paths to the JSON files that will be iterated.
+#### Example 1 - List of values
+````yaml
+...
+
+testParameters:
+      - name: body
+        weight: 0.5
+        generator:
+          type: RandomObject
+          genParameters:
+            - name: values
+              values: null
+              objectValues:
+              - id: 1
+                userName: user1
+                text: I want more features!
+                date: 2020-02-14T14:13:21.827+0000
+                type: Request
+...
+````
+#### Example 2 - List of file paths
+````yaml
+...
+
+testParameters:
+      - name: body
+        weight: 0.5
+        generator:
+          type: RandomObject
+          genParameters:
+            - name: files
+              values:
+              - 'src/resources/file1.json'
+              - 'src/resources/file2.json'
+...
+````
+### ObjectPerturbator
+From a given JSON object, this generator transforms the given one into another JSON object. This new object may be invalid - it's not guaranteed -.
+#### Parameters
+You can only provide either **object**, **stringObject** or **file**. If you provide more than one of these parameters together the generator will only take into account the last one you supply.
+* **object**: the JSON object that will be perturbed. You must specify the object in the `objectValues` parameter in YAML format - [see the example](#example-1---object) -.
+* **stringObject**: the JSON object that will be perturbed as string.
+* **file**: the path to the JSON file that will be perturbed.
+* **singleOrder**: a boolean that specifies if the generator must only apply single-order perturbations. A single-order perturbation implies, for example, that only one mutation is applied at a time. Defaults to ``true``.
+#### Example 1 - Object
+````yaml
+...
+
+testParameters:
+      - name: body
+        weight: 0.5
+        generator:
+          type: ObjectPerturbator
+          genParameters:
+            - name: object
+              values: null
+              objectValues:
+              - id: 1
+                userName: user1
+                text: I want more features!
+                date: 2020-02-14T14:13:21.827+0000
+                type: Request
+...
+````
+#### Example 2 - String object
+````yaml
+...
+
+testParameters:
+      - name: body
+        weight: 0.5
+        generator:
+          type: ObjectPerturbator
+          genParameters:
+            - name: stringObject
+              values:
+              - '{"id":1,"userName":"user1","text":"I want more features!","date":"2020-02-14T14:13:21.827+0000","type":"Review"}'
+...
+````
+#### Example 3 - JSON file path
+````yaml
+...
+
+testParameters:
+      - name: body
+        weight: 0.5
+        generator:
+          type: ObjectPerturbator
+          genParameters:
+            - name: file
+              values:
+              - 'src/resources/file1.json'
+...
+````
 ## Authorization
 WIP

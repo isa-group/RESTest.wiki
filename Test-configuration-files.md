@@ -619,4 +619,21 @@ Same as [BoundaryNumber](#boundarynumber), but it uses a [RandomInputValue](#ran
 ...
 ````
 ## Authorization
-WIP
+You will usually want to test a secured API. RESTest supports any authentication scheme that only requires a request parameter, such as [API keys](https://swagger.io/docs/specification/authentication/api-keys/), [OAuth Bearer](https://swagger.io/docs/specification/authentication/bearer-authentication/) or [Basic Authentication](https://swagger.io/docs/specification/authentication/basic-authentication/). This is the structure of a test configuration file ``auth`` object:
+````yaml
+auth:
+  required: true
+  queryParams: []
+  headerParams: []
+  apiKeysPath: path/to/api/keys.json
+  headersPath: path/to/header/parameters.json
+
+...
+````
+Each API defines a different authorization process, so it is mandatory to read the API authorization documentation. Here we provide some examples with real APIS.
+### Example 1: Spotify authorization - OAuth Bearer
+### Example 2: Youtube authorization - API key
+### Example 3: Mailjet authorization - Basic Authentication
+### Using JSON files to store your keys/tokens
+#### An example: Marvel authorization - API key
+#### Another example: GitHub authorization - OAuth Bearer

@@ -281,5 +281,30 @@ testParameters:
                 - yyyy-MM-dd'T'HH:mm:ss'Z'
 ...
 ````
+### RandomRegExp
+It generates random values that match a regular expression.
+#### Parameters
+* **regExp (required)**: the regular expression that the generated values will match.
+* **minLength**: specifies the minimum length of a generated string. Defaults to 1.
+* **maxLength**: specifies the minimum length of a generated string. Defaults to 2<sup>31</sup> - 1.
+#### Example
+````yaml
+...
+
+testParameters:
+      - name: latlng
+        weight: 0.5
+        generator:
+          type: RandomRegExp
+          genParameters:
+            - name: regExp
+              values:
+                - ([-+])?([1-8]?\d(\.\d+)?|90(\.0+)?),\s*[-+]?(180(\.0+)?|((1[0-7]\d)|([1-9]?\d))(\.\d+)?)
+...
+````
+### RandomBoolean
+It generates random boolean values.
+#### Parameters
+* **trueProbability**: sets the probability to generate a ``true`` value. It must be between 0 and 1. Defaults to 0,5.
 ## Authorization
 WIP

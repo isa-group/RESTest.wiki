@@ -18,6 +18,12 @@
    1. [BoundaryNumber](#boundarynumber)
    1. [RandomBoundaryNumber](#randomboundarynumber)
 1. [Authorization](#authorization)
+   1. [Example 1: Spotify authorization - OAuth Bearer](#example-1-spotify-authorization---oauth-bearer)
+   1. [Example 2: Youtube authorization - API key](#example-1-youtube-authorization---api-key)
+   1. [Example 3: Mailjet authorization - Basic Authentication](#example-1-mailjet-authorization---basic-authentication)
+   1. [Using JSON files to store your keys/tokens](#using-json-files-to-store-your-keystokens)
+      1. [Using JSON files: Marvel authorization - API key](#using-json-files-marvel-authorization---api-key)
+      1. [Using JSON files: GitHub authorization - OAuth Bearer](#using-json-files-github-authorization---oauth-bearer)
 ## Test configuration files
 RESTest requires a test configuration file which describes the authentication data - if applicable -, the paths and the operations to be tested, and the data generators to be used for each parameter of these operations. We support query, path, header, body and form - both ``application/x-www-form-urlencoded`` and ``multipart/form-data`` - parameters.
 
@@ -630,10 +636,10 @@ auth:
 
 ...
 ````
-Each API defines a different authorization process, so it is mandatory to read the API authorization documentation. Here we provide some examples with real APIS.
+Each API defines a different authorization process, so it is mandatory to read the API authorization documentation. Here we provide some examples with real APIs.
 ### Example 1: Spotify authorization - OAuth Bearer
 ### Example 2: Youtube authorization - API key
 ### Example 3: Mailjet authorization - Basic Authentication
 ### Using JSON files to store your keys/tokens
-#### An example: Marvel authorization - API key
-#### Another example: GitHub authorization - OAuth Bearer
+### Using JSON files: Marvel authorization - API key
+### Using JSON files: GitHub authorization - OAuth Bearer

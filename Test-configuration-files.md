@@ -315,7 +315,7 @@ It generates random values that match a regular expression.
 * **regExp**: the regular expression that the generated values will match.
 #### Optional parameters
 * **minLength**: specifies the minimum length of a generated string. Defaults to 1.
-* **maxLength**: specifies the minimum length of a generated string. Defaults to 2<sup>31</sup> - 1.
+* **maxLength**: specifies the maximum length of a generated string. Defaults to 2<sup>31</sup> - 1.
 #### Example
 ````yaml
 ...
@@ -500,13 +500,13 @@ It generates random strings.
 ***
 
 ### BoundaryString
-This generator is used to test the range boundaries of a string parameter. It generates strings with ``minLength``, ``maxLength``, ``minLength + delta``, ``maxLength + data``, ``minLength - delta`` - if it is a positive number - and ``maxLength - delta`` - if it is a positive number - lengths, and a string with a mean length - ``(minLength + maxLength) / 2`` -. These strings are stored in a list which is provided to a [InputValue](#inputvalue) generator.
+This generator is used to test the range boundaries of a string parameter. It generates strings with ``minLength``, ``maxLength``, ``minLength + delta``, ``maxLength + delta``, ``minLength - delta`` - if it is a positive number - and ``maxLength - delta`` - if it is a positive number - lengths, and a string with a mean length - ``(minLength + maxLength) / 2`` -. These strings are stored in a list which is provided to an [InputValue](#inputvalue) generator.
 #### Optional parameters
 * **minLength**: it is the lower length boundary of the parameter. Defaults to 0.
 * **maxLength**: it is the upper length boundary of the parameter. Defaults to 1024.
 * **delta**: value added and substracted to ``minLength`` and ``maxLength``. Defaults to 2.
-* **includeEmptyString**. Defaults to ``true``. Set to ``false`` if you don`t want the empty string ``""`` to be a possible returned value.
-* **includeNullCharacter**. Defaults to ``true``. Set to ``false`` if you don`t want the null character ``"\0"`` to be a possible returned value.
+* **includeEmptyString**. Defaults to ``true``. Set to ``false`` if you don't want the empty string ``""`` to be a possible returned value.
+* **includeNullCharacter**. Defaults to ``true``. Set to ``false`` if you don't want the null character ``"\0"`` to be a possible returned value.
 #### Example
 ````yaml
 ...
@@ -565,12 +565,12 @@ Same as [BoundaryString](#boundarystring), but it uses a [RandomInputValue](#ran
 ***
 
 ### BoundaryNumber
-This generator is used to test the range boundaries of a number parameter. It generates the following numbers: ``min``, ``max``, ``min + delta``, ``max + delta``, ``min - delta``, ``max - delta`` and ``(min + max) / 2``. These numbers are stored in a list which is provided to a [InputValue](#inputvalue) generator. It supports all number types.
+This generator is used to test the range boundaries of a number parameter. It generates the following numbers: ``min``, ``max``, ``min + delta``, ``max + delta``, ``min - delta``, ``max - delta`` and ``(min + max) / 2``. These numbers are stored in a list which is provided to an [InputValue](#inputvalue) generator. It supports all number types.
 #### Required parameters
 * **type**: the type of the number. Possible values are ``integer``, ``int32``, ``int64``, ``double``, ``number``, ``long`` or ``float``.
 #### Optional parameters
 * **min**: it is the lower boundary of the parameter. Defaults to -2<sup>31</sup>.
-* **min**: it is the upper boundary of the parameter. Defaults to 2<sup>31</sup>-1.
+* **max**: it is the upper boundary of the parameter. Defaults to 2<sup>31</sup>-1.
 * **delta**: value added and substracted to ``min`` and ``max``. Defaults to 1.
 #### Example
 ````yaml
@@ -638,6 +638,7 @@ auth:
 ````
 Each API defines a different authorization process, so it is mandatory to read the API authorization documentation. Here we provide some examples with real APIs.
 ### Example 1: Spotify authorization - OAuth Bearer
+The [Spotify API Authorization Guide](https://developer.spotify.com/documentation/general/guides/authorization-guide/) describes how to obtain a valid access token. You will use it to access the Spotify API. The token must be specified in the ``Authorization`` header parameter with the format ``Bearer: <YOUR_ACCESS_TOKEN>``.
 ### Example 2: Youtube authorization - API key
 ### Example 3: Mailjet authorization - Basic Authentication
 ### Using JSON files to store your keys/tokens

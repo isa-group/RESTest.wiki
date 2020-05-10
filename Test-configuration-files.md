@@ -638,9 +638,85 @@ auth:
 ````
 Each API defines a different authorization process, so it is mandatory to read the API authorization documentation. Here we provide some examples with real APIs.
 ### Example 1: Spotify authorization - OAuth Bearer
-The [Spotify API Authorization Guide](https://developer.spotify.com/documentation/general/guides/authorization-guide/) describes how to obtain a valid access token. You will use it to access the Spotify API. The token must be specified in the ``Authorization`` header parameter with the format ``Bearer: <YOUR_ACCESS_TOKEN>``.
-### Example 2: Youtube authorization - API key
-### Example 3: Mailjet authorization - Basic Authentication
+The [Spotify API Authorization Guide](https://developer.spotify.com/documentation/general/guides/authorization-guide/) describes how to obtain a valid access token. You will use it to access the Spotify API. The token must be specified in the ``Authorization`` header parameter with the format ``Bearer: <YOUR_ACCESS_TOKEN>``. Then, you need to set a header parameter in the authorization configuration. You must add a ``name`` field, which is the name of the parameter - in this case, ``Authorization`` - and a ``value`` field where the OAuth Bearer is set:
+````yaml
+auth:
+  required: true
+  queryParams: []
+  headerParams: 
+    - name: Authorization
+      value: Bearer <YOUR_ACCESS_TOKEN>
+  apiKeysPath: null
+  headersPath: null
+
+...
+````
+### Example 2: YouTube authorization - API key
+The [YouTube authorization guide](https://developers.google.com/youtube/registering_an_application) defines that the API supports both OAuth 2 and API keys. In this example, we will use an API key to authorize the requests. The API key must be provided in a query parameter called ``key``. Therefore, you must set a query parameter in the authorization configuration with the name ``key`` and the value ``<YOUR_API_KEY>``:
+````yaml
+auth:
+  required: true
+  queryParams: 
+    - name: key
+      value: <YOUR_API_KEY>
+  headerParams: []
+  apiKeysPath: null
+  headersPath: null
+
+...
+````
+### Example 3: Mailjet Email API authorization - Basic Authentication
+The [Mailjet authorization guide](https://dev.mailjet.com/email/reference/overview/authentication/) describes that the requests use Basic Authentication to authorize them. The Basic Authentication requires to provide a username and a password, which in this case are the API key and the API secret key. It  must be provided in the ``Authorization`` header parameter with the format ``Basic <TOKEN>``, where ``<TOKEN>`` is ``<username>:<password>`` - that is, ``<API key>:<API key secret>`` - encoded in Base64:
+````yaml
+auth:
+  required: true
+  queryParams: []
+  headerParams: 
+    - name: Authorization
+      value: Basic <Base64 encoding of <username>:<password>>
+  apiKeysPath: null
+  headersPath: null
+
+...
+````
 ### Using JSON files to store your keys/tokens
+RESTest is able to manage multiple API keys or token headers for a single API. You must use a JSON file with the following structure to use those tokens:
+````json
+{
+     "AUTH_PARAMETER_NAME_1": [
+         "AUTH_VALUE_1",
+         "AUTH_VALUE_2",
+         "AUTH_VALUE_3"
+     ],
+     "AUTH_PARAMETER_NAME_2": [
+          "AUTH_VALUE_1",
+          "AUTH_VALUE_2",
+          "AUTH_VALUE_3"
+    ],
+
+"..."
+
+    "AUTH_PARAMETER_NAME_N": [
+          "AUTH_VALUE_1",
+          "AUTH_VALUE_2",
+          "AUTH_VALUE_3"
+    ]
+}
+````
+**The JSON file must be saved into ``src/main/resources/auth/`` file, because it is the root path RESTest uses to open the files.** It supports auth configuration with a single token or with multiple tokens. **You have to specify the auth keys orderly**, because RESTest will select them in that way. In other words, if you have the following JSON:
+````json
+{
+    "apikey_1": [
+         "abc",
+         "def"
+    ],
+    "apikey_2": [
+         "ghi",
+         "jkl"
+    ]
+}
+````
+RESTest will use ``apikey_1 = abc, apikey_2 = ghi`` or ``apikey_1 = def, apikey_2 = jkl`` as auth keys. **EVERY ARRAY OF AUTH KEYS MUST HAVE THE SAME SIZE.**
 ### Using JSON files: Marvel authorization - API key
+The [Marvel authorization guide](https://developer.marvel.com/documentation/authorization) defines three parameters to authorize a request: ``apikey``, which is the public key that Marvel provides you; ``ts``, which is a timestamp; and ``hash``, which is a md5 encoding of the result of concatenating ``ts``, your private key and your public key, in that order. For example, if you set ``ts`` to ``1``, your public key is ``abc`` and your private key is ``def``, you must set ``96cb4821d8d6ffdfcc488e147105c8fb`` as the ``hash`` parameter, which is the md5 encoding of ``1defabc``.
 ### Using JSON files: GitHub authorization - OAuth Bearer

@@ -1,6 +1,25 @@
 ## Table of contents
 1. [Properties files: setting up RESTest](#properties-files)
-1. [Parameters](#parameters)
+1. [Required parameters](#required-parameters)
+   1. [oaispecfile](#oaispecfile)
+   1. [confpath](#confpath)
+1. [Optional parameters](#optional-parameters)
+   1. [numtestcases](#numtestcases)
+   1. [targetdirjava](#targetdirjava)
+   1. [packagename](#packagename)
+   1. [experimentname](#experimentname)
+   1. [testclassname](#testclassname)
+   1. [enableinputcoverage](#enableinputcoverage)
+   1. [enableoutputcoverage](#enableoutputcoverage)
+   1. [enablecsvstats](#enablecsvstats)
+   1. [ignoredependencies](#ignoredependencies)
+   1. [numtotaltestcases](#numtotaltestcases)
+   1. [delay](#delay)
+   1. [faultyratio](#faultyratio)
+1. [Optional parameters if ignoredependencies is false]()
+   1. [faultydependencyratio](#faultydependencyratio)
+   1. [reloadinputdataevery](#reloadinputdataevery)
+   1. [inputdatamaxvalues](#inputdatamaxvalues)
 1. [An example: testing Spotify API](#an-example-testing-spotify-api)
 
 ## Properties files: setting up RESTest
@@ -42,5 +61,8 @@ The directory where you want the Java test class to be generated. Defaults to ``
 ### packagename
 The name of the Java test class package. Defaults to the field ``title`` of the OAS specification file in camel case.
 ### experimentname
+This name is used as an identifier for the folders generated to save the reports. Defaults to the field ``title`` of the OAS specification file in camel case.
+### tesclassname
+
 ## An example: testing Spotify API
 WIP

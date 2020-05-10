@@ -1,3 +1,8 @@
 1. [Description of the workflow](https://github.com/isa-group/RESTest/wiki/Description-of-the-workflow)
+1. [Parameter dependencies: how to describe them](https://github.com/isa-group/RESTest/wiki/Parameter-dependencies)
 1. [Test configuration files](https://github.com/isa-group/RESTest/wiki/Test-configuration-files)
 1. [Properties files](https://github.com/isa-group/RESTest/wiki/Properties-files)
+1. [The abstract test case generators](https://github.com/isa-group/RESTest/wiki/Test-case-generators)
+1. [Instantiating abstract test cases: the writers](https://github.com/isa-group/RESTest/wiki/Writers)
+1. [Examples of parameter dependency specifications, test configuration files and properties files](https://github.com/isa-group/RESTest/wiki/Examples)
+1. [Developer's guide](https://github.com/isa-group/RESTest/wiki/Developer's-guide)

@@ -62,7 +62,29 @@ The directory where you want the Java test class to be generated. Defaults to ``
 The name of the Java test class package. Defaults to the field ``title`` of the OAS specification file in camel case.
 ### experimentname
 This name is used as an identifier for the folders generated to save the reports. Defaults to the field ``title`` of the OAS specification file in camel case.
-### tesclassname
-
+### testclassname
+The name of the Java test class. Defaults to the field ``title`` of the OAS specification file in camel case (in this case, capitalized).
+### enableinputcoverage
+Boolean parameter. Set to ``true`` if you want to generate a report of the input coverage. Defaults to ``true``.
+### enableoutputcoverage
+Boolean parameter. Set to ``true`` if you want to generate a report of the output coverage. Defaults to ``true``.
+### enablecsvstats
+Boolean parameter. Set to ``true`` if you want to generate a CSV file with statistics of the test cases, such as the parameters of every request or the number of nominal and faulty test cases. Defaults to ``true``.
+### ignoredependencies
+Boolean parameter. Set to ``true`` if you want to ignore the inter parameter dependencies of the operations. Setting it to true may cause RESTest to generate nominal tests that will return a bad request status, but the tests will be generated quickly. Defaults to ``false``.
+### numtotaltestcases
+The total number of test cases to be generated. We strongly recommend to use this parameter to control the number of test cases generated. Setting it to -1 indicates there is no limit, so RESTest will be generating and executing test cases until you stop the JVM. Defaults to -1.
+### delay
+The delay between iterations. An iteration executes ``numtestcases * number of operations tested`` test cases. Setting it to -1 indicates there is no delay between iterations. Defaults to -1.
+### faultyratio
+The ratio of faulty test cases in every iteration. A faulty test case contains invalid parameters - e.g. a boolean in a number parameter or a string in a boolean one -, so the request must return a bad request status. The value must be between 0 and 1. Defaults to 0.1.
+## Optional parameters if ignoredependencies is false
+These parameters are only  applicable if ´´ignoredependencies´´ is ´´false´´. Otherwise they will be ignored.
+### faultydependencyratio
+The percentage of faulty test cases due to parameter dependencies to be generated. The value must be between 0 and 1.   Defaults to 0.1 - in practice it is ``0.1 * faultyratio`` -.
+### reloadinputdataevery
+The number of requests using the same randomly generated input data. Defaults to 100.
+### inputdatamaxvalues
+The number of values used for each parameter when reloading input data. Defaults to 1000.
 ## An example: testing Spotify API
 WIP

@@ -79,7 +79,7 @@ The delay between iterations. An iteration executes ``numtestcases * number of o
 ### faultyratio
 The ratio of faulty test cases in every iteration. A faulty test case contains invalid parameters - e.g. a boolean in a number parameter or a string in a boolean one -, so the request must return a bad request status. The value must be between 0 and 1. Defaults to 0.1.
 ## Optional parameters if ignoredependencies is false
-These parameters are only  applicable if ´´ignoredependencies´´ is ´´false´´. Otherwise they will be ignored.
+These parameters are only  applicable if ``ignoredependencies`` is ``false``. Otherwise they will be ignored.
 ### faultydependencyratio
 The percentage of faulty test cases due to parameter dependencies to be generated. The value must be between 0 and 1.   Defaults to 0.1 - in practice it is ``0.1 * faultyratio`` -.
 ### reloadinputdataevery

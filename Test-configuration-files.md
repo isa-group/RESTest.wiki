@@ -2,6 +2,8 @@
 1. [Test configuration files](#test-configuration-files)
    1. [Generating a default test configuration file](#generating-a-default-test-configuration-file)
       1. [Filters](#filters)
+1. [Test configuration parameters](#test-configuration-parameters)
+   1. [The 'weight' parameter](#the-weight-parameter)
 1. [Parameter data generators](#parameter-data-generators)
    1. [InputValue](#inputvalue)
    1. [RandomInputValue](#randominputvalue)
@@ -107,10 +109,53 @@ testConfiguration:
     * **method**: the HTTP method of the operation (GET, POST, PUT, DELETE).
     * **testParameters**: the list of the operation parameters.
       * **name**: the name of the parameter.
-      * **weight**: it determines the frequency that this parameter is set in a request. A weight of 0 means it won't be used in any request, while a weight of 1 involves it will be used in every request.
+      * **[weight](#the-weight-parameter)**
       * **generator**: an object that contains the parameter generator data. The [Parameter data generators](#parameter-data-generators) section contains information of all the generators provided by RESTest.
     * **paramDependencies**: deprecated.
     * **expectedResponse**: deprecated.
+### The 'weight' parameter
+This parameter determines the frequency that this parameter is set in a request. A weight of 0 means it won't be used in any request, while a weight of 1 involves it will be used in every request. For example, the following test configuration:
+````yaml
+...
+
+testConfiguration:
+  testPaths:
+  - testPath: /endpoint/path
+    operations:
+    - operationId: getSomething
+      method: get
+      testParameters:
+      - name: parameter1
+        weight: 1
+        generator:
+          type: RandomEnglishWord
+          genParameters:
+            - name: minWords
+              values:
+                - 4
+            - name: maxWords
+              values:
+                - 15
+      - name: parameter2
+        weight: 0
+        generator:
+          type: RandomNumber
+          genParameters:
+            - name: type
+              values:
+                - integer
+            - name: min
+              values:
+                - 1
+            - name: max
+              values:
+                - 20
+      paramDependencies: null
+      expectedResponse: 200
+
+...
+````
+determines that the parameter ``parameter1`` will be set in every request, while ``parameter2`` won't appear in any request.
 ## Parameter data generators
 RESTest provides a set of generators which create parameter values for each API request. The test configuration file generator assigns a default generator for each parameter, but we strongly recommend to modify the setup of the generators and adapt it to meet your needs. These are the supplied generators:
 ### InputValue

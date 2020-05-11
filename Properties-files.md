@@ -1,7 +1,7 @@
 ## Table of contents
-1. [Properties files: setting up RESTest](#properties-files)
+1. [Properties files: setting up RESTest](#properties-files-setting-up-restest)
 1. [Required parameters](#required-parameters)
-   1. [oaispecfile](#oaispecfile)
+   1. [oaispecpath](#oaispecpath)
    1. [confpath](#confpath)
 1. [Optional parameters](#optional-parameters)
    1. [numtestcases](#numtestcases)
@@ -16,7 +16,7 @@
    1. [numtotaltestcases](#numtotaltestcases)
    1. [delay](#delay)
    1. [faultyratio](#faultyratio)
-1. [Optional parameters if ignoredependencies is false]()
+1. [Optional parameters if ignoredependencies is false](#optional-parameters-if-ignoredependencies-is-false)
    1. [faultydependencyratio](#faultydependencyratio)
    1. [reloadinputdataevery](#reloadinputdataevery)
    1. [inputdatamaxvalues](#inputdatamaxvalues)

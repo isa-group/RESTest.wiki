@@ -87,7 +87,7 @@ The number of requests using the same randomly generated input data. Defaults to
 ### inputdatamaxvalues
 The number of values used for each parameter when reloading input data. Defaults to 1000.
 ## An example: testing Spotify API
-We have obtained the OAS specification of the Spotify API [from here](https://github.com/APIs-guru/openapi-directory/blob/master/APIs/spotify.com/v1/swagger.yaml) and we have generated a test configuration file with the operations GET of ``/v1/artists/{id}`` - get an artist -, GET ``/v1/albums/{id}`` - get an album - and GET ``/v1/albums/{id}/tracks`` - get an album's tracks -. We have those files in ``src/test/resources/Spotify`` directory. For the first test we will only use the required parameters of the properties file:
+We have obtained the OAS specification of the Spotify API [from here](https://github.com/APIs-guru/openapi-directory/blob/master/APIs/spotify.com/v1/swagger.yaml) and we have generated a test configuration file with the operations GET of ``/v1/artists/{id}`` - [get an artist](https://developer.spotify.com/documentation/web-api/reference/artists/get-artist/) -, GET ``/v1/albums/{id}`` - [get an album](https://developer.spotify.com/documentation/web-api/reference/albums/get-album/) - and GET ``/v1/albums/{id}/tracks`` - [get an album's tracks](https://developer.spotify.com/documentation/web-api/reference/albums/get-albums-tracks/) -. We have those files in ``src/test/resources/Spotify`` directory. For the first test we will only use the required parameters of the properties file:
 ````properties
 oaispecpath=src/test/resources/Spotify/swagger.yaml
 confpath=src/test/resources/Spotify/testConf.yaml

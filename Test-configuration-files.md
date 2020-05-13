@@ -30,7 +30,7 @@
 RESTest requires a test configuration file which describes the authentication data - if applicable -, the paths and the operations to be tested, and the data generators to be used for each parameter of these operations. We support query, path, header, body and form - both ``application/x-www-form-urlencoded`` and ``multipart/form-data`` - parameters.
 
 ### Generating a default test configuration file
-The class [DefaultTestConfigurationGenerator](https://github.com/isa-group/RESTest/blob/develop/src/main/java/es/us/isa/restest/configuration/generators/DefaultTestConfigurationGenerator.java) uses an OpenAPI specification to create a default test configuration file. Although it is a simple test configuration file, the generator is able to infer some data that saves work and time for the developer:
+The class [DefaultTestConfigurationGenerator](https://github.com/isa-group/RESTest/blob/develop/src/main/java/es/us/isa/restest/configuration/generators/DefaultTestConfigurationGenerator.java) uses an OpenAPI specification to create a default test configuration file. Although it is a simple test configuration file, the generator can infer some data that saves work and time for the developer:
 * The generator distinguishes the data type of a parameter: ``string``, ``number``, ``integer``, ``boolean``, ``enum``, ``array`` or ``file`` - the ``file`` type is only supported in OAS 2 -. It assigns the most suitable data generator for the parameter.
 * The generator infers the regular expressions and the common constraints - such as ``min`` or ``max`` - of the parameters which are used by the data generators to produce accurate values.
 
@@ -452,7 +452,7 @@ From a given JSON object, this generator transforms the given one into another J
 #### Required parameters
 You must only provide either **object**, **stringObject** or **file**. If you provide more than one of these parameters together the generator will only take into account the last one you supply.
 * **object**: the JSON object that will be perturbed. You must specify the object in the `objectValues` parameter in YAML format - [see the example](#example-1---object) -.
-* **stringObject**: the JSON object that will be perturbed as string.
+* **stringObject**: the JSON object that will be perturbed as a string.
 * **file**: the path to the JSON file that will be perturbed.
 #### Optional parameters
 * **singleOrder**: a boolean that specifies if the generator must only apply single-order perturbations. A single-order perturbation implies, for example, that only one mutation is applied at a time. Defaults to ``true``.

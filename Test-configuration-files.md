@@ -2,9 +2,15 @@
 1. [Test configuration files](#test-configuration-files)
    1. [Generating a default test configuration file](#generating-a-default-test-configuration-file)
       1. [Filters](#filters)
-1. [Test configuration parameters](#test-configuration-parameters)
-   1. [The 'weight' parameter](#the-weight-parameter)
-1. [Parameter data generators](#parameter-data-generators)
+1. [Authentication data](#authentication-data)
+   1. [API key](#api-key)
+   1. [Bearer token](#bearer-token)
+   1. [HTTP Basic](#http-basic)
+   <!-- 1. [Using JSON files to store your keys/tokens](#using-json-files-to-store-your-keystokens)
+      1. [Using JSON files: Marvel authorization - API key](#using-json-files-marvel-authorization---api-key)
+      1. [Using JSON files: GitHub authorization - OAuth Bearer](#using-json-files-github-authorization---oauth-bearer) -->
+1. [Parameter weights](#parameter-weights)
+1. [Test data generators](#test-data-generators)
    1. [InputValue](#inputvalue)
    1. [RandomInputValue](#randominputvalue)
    1. [RandomEnglishWord](#randomenglishword)
@@ -19,144 +25,176 @@
    1. [RandomBoundaryString](#randomboundarystring)
    1. [BoundaryNumber](#boundarynumber)
    1. [RandomBoundaryNumber](#randomboundarynumber)
-1. [Authorization](#authorization)
-   1. [Example 1: Spotify authorization - OAuth Bearer](#example-1-spotify-authorization---oauth-bearer)
-   1. [Example 2: YouTube authorization - API key](#example-2-youtube-authorization---api-key)
-   1. [Example 3: Mailjet Email API authorization - Basic Authentication](#example-3-mailjet-email-api-authorization---basic-authentication)
-   1. [Using JSON files to store your keys/tokens](#using-json-files-to-store-your-keystokens)
-      1. [Using JSON files: Marvel authorization - API key](#using-json-files-marvel-authorization---api-key)
-      1. [Using JSON files: GitHub authorization - OAuth Bearer](#using-json-files-github-authorization---oauth-bearer)
+
 ## Test configuration files
-RESTest requires a test configuration file which describes the authentication data - if applicable -, the paths and the operations to be tested, and the data generators to be used for each parameter of these operations. We support query, path, header, body and form - both ``application/x-www-form-urlencoded`` and ``multipart/form-data`` - parameters.
+Test configuration files include information needed to test an API that is not present in the OAS document, namely:
+  - [Operations under test](#filters).
+  - [Authentication data](#authentication-data).
+  - [Parameter weights](#parameter-weights).
+  - [Test data generators](#test-data-generators).
+
+Next you can find an example of a test configuration file including the four settings commented:
+
+```yaml
+auth: # Authentication data
+  required: true
+  queryParams:
+  - name: apikey
+    value: asdf1234
+testConfiguration: # Operations under test. For each, you can set...
+  testPaths:
+  - testPath: /endpoint/path
+    operations:
+    - operationId: getSomething
+      method: get
+      testParameters:
+      - name: location # Parameter options:
+        weight: 0.5 # Weight
+        generator: # Test data generator
+          type: RandomInputValue
+          genParameters:
+          - name: csv
+            values:
+            - src/main/resources/TestData/IATACodes.csv
+```
 
 ### Generating a default test configuration file
-The class [DefaultTestConfigurationGenerator](https://github.com/isa-group/RESTest/blob/develop/src/main/java/es/us/isa/restest/configuration/generators/DefaultTestConfigurationGenerator.java) uses an OpenAPI specification to create a default test configuration file. Although it is a simple test configuration file, the generator can infer some data that saves work and time for the developer:
-* The generator distinguishes the data type of a parameter: ``string``, ``number``, ``integer``, ``boolean``, ``enum``, ``array`` or ``file`` - the ``file`` type is only supported in OAS 2 -. It assigns the most suitable data generator for the parameter.
-* The generator infers the regular expressions and the common constraints - such as ``min`` or ``max`` - of the parameters which are used by the data generators to produce accurate values.
+Run the [CreateTestConf]() class to create a default test configuration file. You need to replace the path to the OAS specification.
 
 #### Filters
-You can filter the generation of the test configuration file by path and HTTP method:
-* **Path.** The file produced will only contain the configuration for the operations of the path. For example, if you want to test the operations of ``user/playlists`` path, you must write the following code:
-````java
-TestConfigurationFilter playlistFilter = new TestConfigurationFilter();
-playlistFilter.setPath("/user/playlists");     //This is the endpoint of the operation
-````
-If you want to test all paths, you must set the path to ``null``:
-````java
-TestConfigurationFilter playlistFilter = new TestConfigurationFilter();
-playlistFilter.setPath(null);     //All paths
-````
-* **HTTP method.** You can filter by **GET** method:
-````java
-TestConfigurationFilter playlistFilter = new TestConfigurationFilter();
-playlistFilter.setPath("/user/playlists");
-playlistFilter.addGetMethod();
-````
-By **POST** method:
-````java
-TestConfigurationFilter playlistFilter = new TestConfigurationFilter();
-playlistFilter.setPath("/user/playlists");
-playlistFilter.addPostMethod();
-````
-By **PUT** method:
-````java
-TestConfigurationFilter playlistFilter = new TestConfigurationFilter();
-playlistFilter.setPath("/user/playlists");
-playlistFilter.addPutMethod();
-````
-By **DELETE** method:
-````java
-TestConfigurationFilter playlistFilter = new TestConfigurationFilter();
-playlistFilter.setPath("/user/playlists");
-playlistFilter.addDeleteMethod();
-````
-Or, if you don't want to filter by HTTP method at all, you can add all methods to the filter:
-````java
-TestConfigurationFilter playlistFilter = new TestConfigurationFilter();
-playlistFilter.setPath("/user/playlists");
-playlistFilter.addAllMethods();
-````
-## Test configuration parameters
-This is the basic structure of a test configuration file:
-````yaml
----
+If you want to test only some operations of the API, you can modify the [CreateTestConf]() class to select the desired subset of operations. In the following code snippet, only the GET and POST operations of the `/example/url` path and the DELETE operation of the `/delete/example` path will be considered when generating the test configuration file:
+
+```java
+TestConfigurationFilter filter1 = new TestConfigurationFilter();
+filter1.setPath("/example/url");
+filter1.addGetMethod();
+filter1.addPostMethod();
+TestConfigurationFilter filter2 = new TestConfigurationFilter();
+filter2.setPath("/delete/example");
+filter2.addDeleteMethod();
+```
+
+## Authentication data
+
+RESTest supports several authentication schemes, namely: API Keys, Bearer tokens and HTTP Basic.
+
+### API key
+```yaml
 auth:
+  required: true
+  queryParams: 
+    - name: key
+      value: <YOUR_API_KEY>
+```
 
-  # Authentication parameters
+### Bearer token
+```yaml
+auth:
+  required: true
+  headerParams: 
+    - name: Authentication
+      value: Bearer <YOUR_TOKEN>
+```
 
-testConfiguration:
-  testPaths:
-  - testPath: /endpoint/path
-    operations:
-    - operationId: getSomething
-      method: get
-      testParameters:
-      - name: parameter1
-        weight: 0.5
-        generator:
+### HTTP Basic
 
-          # Generator parameters
+```yaml
+auth:
+  required: true
+  headerParams: 
+    - name: Authorization
+      value: Basic <Base64 encoding of <username>:<password>>
+```
 
-      paramDependencies: null
-      expectedResponse: 200
+<!--### Using JSON files to store your keys/tokens
+RESTest is able to manage multiple API keys or token headers for a single API. You must use a JSON file with the following structure to use those tokens:
+````json
+{
+     "AUTH_PARAMETER_NAME_1": [
+         "AUTH_VALUE_1",
+         "AUTH_VALUE_2",
+         "AUTH_VALUE_3"
+     ],
+     "AUTH_PARAMETER_NAME_2": [
+          "AUTH_VALUE_1",
+          "AUTH_VALUE_2",
+          "AUTH_VALUE_3"
+    ],
+
+"..."
+
+    "AUTH_PARAMETER_NAME_N": [
+          "AUTH_VALUE_1",
+          "AUTH_VALUE_2",
+          "AUTH_VALUE_3"
+    ]
+}
 ````
-* **auth**: an object that contains the authorization data. The [authorization section](#authorization) describes the description of the parameters.
-* **testConfiguration**: this object contains the paths and the operations to be tested.
-  * **testPaths**: a list of the paths to be tested.
-  * **testPath**: the endpoint.
-  * **operations**: a list of the path operations to be tested.
-    * **operationId**: a unique ID which identifies the operation.
-    * **method**: the HTTP method of the operation (GET, POST, PUT, DELETE).
-    * **testParameters**: the list of the operation parameters.
-      * **name**: the name of the parameter.
-      * **[weight](#the-weight-parameter)**
-      * **generator**: an object that contains the parameter generator data. The [Parameter data generators](#parameter-data-generators) section contains information of all the generators provided by RESTest.
-    * **paramDependencies**: deprecated.
-    * **expectedResponse**: deprecated.
-### The 'weight' parameter
-This parameter determines the frequency that this parameter is set in a request. A weight of 0 means it won't be used in any request, while a weight of 1 involves it will be used in every request. For example, the following test configuration:
+**The JSON file must be saved into** ``src/main/resources/auth/`` **folder, because it is the root path RESTest uses to open the files.** It supports auth configuration with a single token or with multiple tokens. **You have to specify the auth keys orderly**, because RESTest will select them in that way. In other words, if you have the following JSON:
+````json
+{
+    "apikey_1": [
+         "abc",
+         "def"
+    ],
+    "apikey_2": [
+         "ghi",
+         "jkl"
+    ]
+}
+````
+RESTest will use ``apikey_1 = abc, apikey_2 = ghi`` or ``apikey_1 = def, apikey_2 = jkl`` as auth keys. **EVERY ARRAY OF AUTH KEYS MUST HAVE THE SAME SIZE.**
+### Using JSON files: Marvel authorization - API key
+The [Marvel authorization guide](https://developer.marvel.com/documentation/authorization) defines three query parameters to authorize a request: ``apikey``, which is the public key that Marvel provides you; ``ts``, which is a timestamp; and ``hash``, which is a md5 encoding of the result of concatenating ``ts``, your private key and your public key, in that order. For example, if you set ``ts`` to ``1``, your public key is ``abc`` and your private key is ``def``, you must set ``96cb4821d8d6ffdfcc488e147105c8fb`` as the ``hash`` parameter, which is the md5 encoding of ``1defabc``. This should be the structure of the file:
+````json
+{
+    "ts": [
+         "1"
+    ],
+    "apikey": [
+         "<YOUR_API_KEY>"
+    ],
+    "hash": [
+         "<MD5_HASH>"
+    ]
+}
+````
+We remember that the file must be stored in ``src/main/resources/auth/`` folder. This is the corresponding auth configuration if, for example, the filename is ``marvel_keys.json``:
 ````yaml
-...
-
-testConfiguration:
-  testPaths:
-  - testPath: /endpoint/path
-    operations:
-    - operationId: getSomething
-      method: get
-      testParameters:
-      - name: parameter1
-        weight: 1
-        generator:
-          type: RandomEnglishWord
-          genParameters:
-            - name: minWords
-              values:
-                - 4
-            - name: maxWords
-              values:
-                - 15
-      - name: parameter2
-        weight: 0
-        generator:
-          type: RandomNumber
-          genParameters:
-            - name: type
-              values:
-                - integer
-            - name: min
-              values:
-                - 1
-            - name: max
-              values:
-                - 20
-      paramDependencies: null
-      expectedResponse: 200
+auth:
+  required: true
+  queryParams: []
+  headerParams: []
+  apiKeysPath: 'marvel_keys.json'
+  headersPath: null
 
 ...
 ````
-determines that the parameter ``parameter1`` will be set in every request, while ``parameter2`` won't appear in any request.
-## Parameter data generators
+### Using JSON files: GitHub authorization - OAuth Bearer
+The [GitHub authorization guide](https://developer.github.com/v3/#authentication) describes two ways to authorize the requests. We will use OAuth 2 for this example. The token must be specified in the ``Authorization`` header parameter with the format ``Bearer: <YOUR_ACCESS_TOKEN>``. This should be the structure of the JSON file:
+````json
+{
+    "Authorization": [
+         "Bearer <YOUR_ACCESS_TOKEN>"
+    ]
+}
+````
+We remember that the file must be stored in ``src/main/resources/auth/`` folder. This is the corresponding auth configuration if, for example, the filename is ``github_headers.json``:
+````yaml
+auth:
+  required: true
+  queryParams: []
+  headerParams: []
+  apiKeysPath: null
+  headersPath: 'github_headers.json'
+
+...
+````-->
+
+## Parameter weights
+Testers might be interested in testing some parameters more thoroughly than others, for example, those more used in practice. Weights allow to do so. A weight is a real number in the range [0,1]. The higher the weight of a parameter, the more frequently it will be used in test cases. By default, all parameters have a weight of 0.5.
+
+## Test data generators
 RESTest provides a set of generators which create parameter values for each API request. The test configuration file generator assigns a default generator for each parameter, but we strongly recommend to modify the setup of the generators and adapt it to meet your needs. These are the supplied generators:
 ### InputValue
 This generator iterates a list of strings and provides those sequentially.
@@ -666,145 +704,6 @@ Same as [BoundaryNumber](#boundarynumber), but it uses a [RandomInputValue](#ran
           - name: delta
             values:
             - 0.1
-
-...
-````
-## Authorization
-You will usually want to test a secured API. RESTest supports any authentication scheme that only requires a request parameter, such as [API keys](https://swagger.io/docs/specification/authentication/api-keys/), [OAuth Bearer](https://swagger.io/docs/specification/authentication/bearer-authentication/) or [Basic Authentication](https://swagger.io/docs/specification/authentication/basic-authentication/). This is the structure of a test configuration file ``auth`` object:
-````yaml
-auth:
-  required: true
-  queryParams: []
-  headerParams: []
-  apiKeysPath: path/to/api/keys.json
-  headersPath: path/to/header/parameters.json
-
-...
-````
-Each API defines a different authorization process, so it is mandatory to read the API authorization documentation. Here we provide some examples with real APIs.
-### Example 1: Spotify authorization - OAuth Bearer
-The [Spotify API Authorization Guide](https://developer.spotify.com/documentation/general/guides/authorization-guide/) describes how to obtain a valid access token. You will use it to access the Spotify API. The token must be specified in the ``Authorization`` header parameter with the format ``Bearer: <YOUR_ACCESS_TOKEN>``. Then, you need to set a header parameter in the authorization configuration. You must add a ``name`` field, which is the name of the parameter - in this case, ``Authorization`` - and a ``value`` field where the OAuth Bearer is set:
-````yaml
-auth:
-  required: true
-  queryParams: []
-  headerParams: 
-    - name: Authorization
-      value: Bearer <YOUR_ACCESS_TOKEN>
-  apiKeysPath: null
-  headersPath: null
-
-...
-````
-### Example 2: YouTube authorization - API key
-The [YouTube authorization guide](https://developers.google.com/youtube/registering_an_application) defines that the API supports both OAuth 2 and API keys. In this example, we will use an API key to authorize the requests. The API key must be provided in a query parameter called ``key``. Therefore, you must set a query parameter in the authorization configuration with the name ``key`` and the value ``<YOUR_API_KEY>``:
-````yaml
-auth:
-  required: true
-  queryParams: 
-    - name: key
-      value: <YOUR_API_KEY>
-  headerParams: []
-  apiKeysPath: null
-  headersPath: null
-
-...
-````
-### Example 3: Mailjet Email API authorization - Basic Authentication
-The [Mailjet authorization guide](https://dev.mailjet.com/email/reference/overview/authentication/) describes that the requests use Basic Authentication to authorize them. The Basic Authentication requires to provide a username and a password, which in this case are the API key and the API secret key. It must be provided in the ``Authorization`` header parameter with the format ``Basic <TOKEN>``, where ``<TOKEN>`` is ``<username>:<password>`` - that is, ``<API key>:<API key secret>`` - encoded in Base64:
-````yaml
-auth:
-  required: true
-  queryParams: []
-  headerParams: 
-    - name: Authorization
-      value: Basic <Base64 encoding of <username>:<password>>
-  apiKeysPath: null
-  headersPath: null
-
-...
-````
-### Using JSON files to store your keys/tokens
-RESTest is able to manage multiple API keys or token headers for a single API. You must use a JSON file with the following structure to use those tokens:
-````json
-{
-     "AUTH_PARAMETER_NAME_1": [
-         "AUTH_VALUE_1",
-         "AUTH_VALUE_2",
-         "AUTH_VALUE_3"
-     ],
-     "AUTH_PARAMETER_NAME_2": [
-          "AUTH_VALUE_1",
-          "AUTH_VALUE_2",
-          "AUTH_VALUE_3"
-    ],
-
-"..."
-
-    "AUTH_PARAMETER_NAME_N": [
-          "AUTH_VALUE_1",
-          "AUTH_VALUE_2",
-          "AUTH_VALUE_3"
-    ]
-}
-````
-**The JSON file must be saved into** ``src/main/resources/auth/`` **folder, because it is the root path RESTest uses to open the files.** It supports auth configuration with a single token or with multiple tokens. **You have to specify the auth keys orderly**, because RESTest will select them in that way. In other words, if you have the following JSON:
-````json
-{
-    "apikey_1": [
-         "abc",
-         "def"
-    ],
-    "apikey_2": [
-         "ghi",
-         "jkl"
-    ]
-}
-````
-RESTest will use ``apikey_1 = abc, apikey_2 = ghi`` or ``apikey_1 = def, apikey_2 = jkl`` as auth keys. **EVERY ARRAY OF AUTH KEYS MUST HAVE THE SAME SIZE.**
-### Using JSON files: Marvel authorization - API key
-The [Marvel authorization guide](https://developer.marvel.com/documentation/authorization) defines three query parameters to authorize a request: ``apikey``, which is the public key that Marvel provides you; ``ts``, which is a timestamp; and ``hash``, which is a md5 encoding of the result of concatenating ``ts``, your private key and your public key, in that order. For example, if you set ``ts`` to ``1``, your public key is ``abc`` and your private key is ``def``, you must set ``96cb4821d8d6ffdfcc488e147105c8fb`` as the ``hash`` parameter, which is the md5 encoding of ``1defabc``. This should be the structure of the file:
-````json
-{
-    "ts": [
-         "1"
-    ],
-    "apikey": [
-         "<YOUR_API_KEY>"
-    ],
-    "hash": [
-         "<MD5_HASH>"
-    ]
-}
-````
-We remember that the file must be stored in ``src/main/resources/auth/`` folder. This is the corresponding auth configuration if, for example, the filename is ``marvel_keys.json``:
-````yaml
-auth:
-  required: true
-  queryParams: []
-  headerParams: []
-  apiKeysPath: 'marvel_keys.json'
-  headersPath: null
-
-...
-````
-### Using JSON files: GitHub authorization - OAuth Bearer
-The [GitHub authorization guide](https://developer.github.com/v3/#authentication) describes two ways to authorize the requests. We will use OAuth 2 for this example. The token must be specified in the ``Authorization`` header parameter with the format ``Bearer: <YOUR_ACCESS_TOKEN>``. This should be the structure of the JSON file:
-````json
-{
-    "Authorization": [
-         "Bearer <YOUR_ACCESS_TOKEN>"
-    ]
-}
-````
-We remember that the file must be stored in ``src/main/resources/auth/`` folder. This is the corresponding auth configuration if, for example, the filename is ``github_headers.json``:
-````yaml
-auth:
-  required: true
-  queryParams: []
-  headerParams: []
-  apiKeysPath: null
-  headersPath: 'github_headers.json'
 
 ...
 ````

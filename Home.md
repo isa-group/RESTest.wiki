@@ -1,6 +1,5 @@
 # RESTest
 
-1. [Description of the workflow](https://github.com/isa-group/RESTest/wiki/Description-of-the-workflow)
 1. [Parameter dependencies: how to describe them](https://github.com/isa-group/RESTest/wiki/Inter-parameter-dependencies)
     1. [What is an inter parameter dependency?](https://github.com/isa-group/RESTest/wiki/Inter-parameter-dependencies#what-is-an-inter-parameter-dependency)
     1. [IDL: a language to specify inter parameter dependencies](https://github.com/isa-group/RESTest/wiki/Inter-parameter-dependencies#idl-a-language-to-specify-inter-parameter-dependencies)

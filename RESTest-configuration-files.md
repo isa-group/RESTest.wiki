@@ -50,6 +50,30 @@ reloadinputdataevery=100
 inputdatamaxvalues=1000
 ```
 
+## Parameters
+
+| **Parameter** | **Description** |
+| --------- | ----------- |
+| **oaispecpath** | **Required**. **String**. Path to the OpenAPI specification file.  |
+| **confpath** | **Required**. **String**. Path to the test configuration file generated from the OpenAPI specification file.  |
+| **numtestcases** | **Optional**. **Integer**. Number of test cases to generate **per operation**. For instance, if you test 4 operations and set this parameter to 5, 20 test cases will be generated in each iteration.  |
+| **targetdirjava** | **Optional**. **String**. Directory where to store Java test classes.  |
+| **packagename** | **Optional**. **String**. Package name of the generated test classes.  |
+| **experimentname** | **Optional**. **String**. Identifier of the experiment performed. Used for folder names where test reports are generated (under `target` folder).  |
+| **testclassname** | **Optional**. **String**. Name of the generated test classes.  |
+| **enableinputcoverage** | **Optional**. **Boolean**. Set to `true` if you want to generate a report of the input coverage.  |
+| **enableoutputcoverage** | **Optional**. **Boolean**. Set to `true` if you want to generate a report of the output coverage.  |
+| **enablecsvstats** | **Optional**. **Boolean**. Set to `true` if you want to generate statistics of the test cases, such as the parameters of every request or the number of nominal and faulty test cases.  |
+| **numtotaltestcases** | **Optional**. **Integer**. Total number of test cases to generate. Setting it to -1 will make RESTest to never stop.  |
+| **delay** | **Optional**. **Integer**. Delay in milliseconds between iterations. Each iteration executed `numtestcases * number of operations tested` test cases. Set it to -1 to disable delay.  |
+| **faultyratio** | **Optional**. **Float**. Ratio (0-1) of faulty test cases to generate. A *faulty test case* is one that uses invalid request data and therefore expects a client error response from the API (4XX status code)..  |
+| **ignoredependencies** | **Optional**. **Boolean**. Set to `false` to enable constraint-based testing (CBT). In CBT, [inter-parameter dependencies](https://github.com/isa-group/RESTest/wiki/Inter-parameter-dependencies) are handled when generating test cases.  |
+| **faultydependencyratio** | **Optional for CBT**. **Float**. Ratio (0-1) of faulty test cases to generate due to inter-parameter dependencies. These test cases violate one or more inter-parameter dependencies present in the operation and therefore are considered faulty.  |
+| **reloadinputdataevery** | **Optional for CBT**. **Integer**. Number of requests using the same randomly generated input data.  |
+| **inputdatamaxvalues** | **Optional for CBT**. **Integer**. Number of values used for each parameter when reloading input data.  |
+
+
+
 ## Required parameters
 
 ### oaispecpath

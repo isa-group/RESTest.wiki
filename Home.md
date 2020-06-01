@@ -1,5 +1,9 @@
 Here you can find the full documentation of RESTest, divided into the User manual and the Developer's guide. However, we suggest you take a look first at the Quickstart guide from the README.
 
+## Table of contents
+
+**NEEDS UPDATE**.
+
 1. [Parameter dependencies: how to describe them](https://github.com/isa-group/RESTest/wiki/Inter-parameter-dependencies)
     1. [What is an inter parameter dependency?](https://github.com/isa-group/RESTest/wiki/Inter-parameter-dependencies#what-is-an-inter-parameter-dependency)
     1. [IDL: a language to specify inter parameter dependencies](https://github.com/isa-group/RESTest/wiki/Inter-parameter-dependencies#idl-a-language-to-specify-inter-parameter-dependencies)

@@ -1,3 +1,4 @@
+1. [Home](https://github.com/isa-group/RESTest/wiki)
 1. [User manual](https://github.com/isa-group/RESTest/wiki/User-manual)
     1. [Inter-parameter dependencies](https://github.com/isa-group/RESTest/wiki/Inter-parameter-dependencies)
     1. [Test configuration files](https://github.com/isa-group/RESTest/wiki/Test-configuration-files)

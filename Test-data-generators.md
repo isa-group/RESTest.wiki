@@ -1,5 +1,7 @@
 Test data generators allow to customize the data values used for each parameter. You can create new test data generators following the steps described below.
 
+## How to create a new test data generator
+
 Every new data generator must be implement the [`ITestDataGenerator`](https://github.com/isa-group/RESTest/blob/master/src/main/java/es/us/isa/restest/inputs/ITestDataGenerator.java) interface. You need to implement—at least⁠—two methods:
 
 * ``Object nextValue()``. The method must generate a new value and return it.

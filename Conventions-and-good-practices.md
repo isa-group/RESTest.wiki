@@ -1,5 +1,8 @@
 ## Table of contents
-WIP
+1. [Add new parameters to the RESTest configuration file](#add-new-parameters-to-the-restest-configuration-file)
+1. [Write unit test cases for every new functionality](3write-unit-test-cases-for-every-new-functionality)
+1. [Document your code responsibly](#document-your-code-responsibly)
+1. [Use SonarLint to avoid bugs, vulnerabilities and bad smells](#use-sonarlint-to-avoid-bugs-vulnerabilities-and-bad-smells)
 
 ## Add new parameters to the RESTest configuration file
 Whenever you develop a new functionality that requires some parameter to be configured by the user, include that parameter in the [RESTest configuration file](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files).

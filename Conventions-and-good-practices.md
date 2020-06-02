@@ -1,6 +1,6 @@
 ## Table of contents
 1. [Add new parameters to the RESTest configuration file](#add-new-parameters-to-the-restest-configuration-file)
-1. [Write unit test cases for every new functionality](3write-unit-test-cases-for-every-new-functionality)
+1. [Write unit test cases for every new functionality](#write-unit-test-cases-for-every-new-functionality)
 1. [Document your code responsibly](#document-your-code-responsibly)
 1. [Use SonarLint to avoid bugs, vulnerabilities and bad smells](#use-sonarlint-to-avoid-bugs-vulnerabilities-and-bad-smells)
 

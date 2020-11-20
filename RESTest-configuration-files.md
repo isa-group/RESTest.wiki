@@ -45,8 +45,8 @@ These are the available parameters when configuring RESTest execution:
 | **conf.path** | Required | String | Path to the test configuration file generated from the OpenAPI specification file.  |
 | **generator** | Optional | String | Test case generator to be used. Possible values: `RT` (Random Testing), `CBT` (Constraint-based Testing). Defaults to `RT`.  |
 | **testsperoperation** | Optional | Integer | Number of test cases to generate **per operation**. For instance, if you test 4 operations and set this parameter to 5, 20 test cases will be generated in each iteration.  Defaults to `1`. |
-| **test.target.dir** | Optional | String | Directory where to store Java test classes.  Defaults to `src/generation/java/default`. |
-| **experiment.name** | Optional | String | Identifier of the experiment performed. Used for folder names where test reports are generated (under `target` folder) and for the package name of the generated test classes.  Defaults to `restest_experiment`. |
+| **test.target.dir** | Optional | String | Directory where to store Java test classes.  Defaults to `src/generation/java/restassured`. |
+| **experiment.name** | Optional | String | Identifier of the experiment performed. Used for folder names where test reports are generated (under `target` folder) and for the package name of the generated test classes.  Defaults to `restassured`. |
 | **testclass.name** | Optional | String | Name of the generated test classes.  Defaults to `RESTestExperiment`. |
 | **coverage.input** | Optional | Boolean | Set to `true` if you want to generate a report of the input coverage. Defaults to `true`. |
 | **coverage.output** | Optional | Boolean | Set to `true` if you want to generate a report of the output coverage. Defaults to `true`.  |

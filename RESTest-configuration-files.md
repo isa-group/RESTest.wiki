@@ -22,7 +22,7 @@ coverage.output=true
 stats.csv=true
 numtotaltestcases=30
 allure.results.dir=directory/where/allure/results/are/generated
-allure.reports.dir=directory/where/allure/reports/are/generated
+allure.report.dir=directory/where/allure/reports/are/generated
 data.tests.dir=directory/where/test/data/csv/files/are/generated
 data.coverage.dir=directory/where/coverage/data/csv/files/are/generated
 numtotaltestcases=-1
@@ -52,7 +52,7 @@ These are the available parameters when configuring RESTest execution:
 | **coverage.output** | Optional | Boolean | Set to `true` if you want to generate a report of the output coverage. Defaults to `true`.  |
 | **stats.csv** | Optional | Boolean | Set to `true` if you want to generate statistics of the test cases, such as the parameters of every request or the number of nominal and faulty test cases. Defaults to `true`.  |
 | **allure.results.dir** | Optional | String | Directory where to store the test cases and results in Allure format. Defaults to `target/allure-results`. |
-| **allure.reports.dir** | Optional | String | Directory where to store the Allure reports. Defaults to `target/allure-reports`. |
+| **allure.report.dir** | Optional | String | Directory where to store the Allure reports. Defaults to `target/allure-reports`. |
 | **data.tests.dir** | Optional | String | Directory where to store the CSV stats files. Defaults to `target/test-data`. |
 | **data.coverage.dir** | Optional | String | Directory where to store the CSV coverage data files. Defaults to `target/coverage-data`. |
 | **numtotaltestcases** | Optional | Integer | Total number of test cases to generate. Setting it to -1 will make RESTest to never stop. Defaults to `-1`. |

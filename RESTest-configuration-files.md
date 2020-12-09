@@ -51,12 +51,13 @@ These are the available parameters when configuring RESTest execution:
 | **coverage.input** | Optional | Boolean | Set to `true` if you want to generate a report of the input coverage. Defaults to `true`. |
 | **coverage.output** | Optional | Boolean | Set to `true` if you want to generate a report of the output coverage. Defaults to `true`.  |
 | **stats.csv** | Optional | Boolean | Set to `true` if you want to generate statistics of the test cases, such as the parameters of every request or the number of nominal and faulty test cases. Defaults to `true`.  |
+| **deletepreviousresults** | Optional | Boolean | Set to `true` if you don't want to keep the statistics and Allure reports of previous tests. Defaults to `true`. | 
 | **allure.results.dir** | Optional | String | Directory where to store the test cases and results in Allure format. Defaults to `target/allure-results`. |
 | **allure.report.dir** | Optional | String | Directory where to store the Allure reports. Defaults to `target/allure-reports`. |
 | **data.tests.dir** | Optional | String | Directory where to store the CSV stats files. Defaults to `target/test-data`. |
 | **data.coverage.dir** | Optional | String | Directory where to store the CSV coverage data files. Defaults to `target/coverage-data`. |
 | **numtotaltestcases** | Optional | Integer | Total number of test cases to generate. Setting it to -1 will make RESTest to never stop. Defaults to `-1`. |
-| **delay** | Optional | Integer | Delay in milliseconds between iterations. Each iteration executed `numtestcases * number of operations tested` test cases. Set it to -1 to disable delay. Defaults to `-1`. |
+| **delay** | Optional | Integer | Delay in seconds between iterations. Each iteration executed `numtestcases * number of operations tested` test cases. Set it to -1 to disable delay. Defaults to `-1`. |
 | **faulty.ratio** | Optional | Float | Ratio (0-1) of faulty test cases to generate. A *faulty test case* is one that uses invalid request data and therefore expects a client error response from the API (4XX status code). Defaults to `0.1`.  |
 | **faulty.dependency.ratio** | Optional for CBT | Float | Ratio (0-1) of faulty test cases to generate due to inter-parameter dependencies. These test cases violate one or more inter-parameter dependencies present in the operation and therefore are considered faulty. Defaults to `0.5`.  |
 | **reloadinputdataevery** | Optional for CBT | Integer | Number of requests using the same randomly generated input data. Defaults to `100`.  |

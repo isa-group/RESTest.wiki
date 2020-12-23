@@ -56,6 +56,8 @@ These are the available parameters when configuring RESTest execution:
 | **allure.report.dir** | Optional | String | Directory where to store the Allure reports. Defaults to `target/allure-reports`. |
 | **data.tests.dir** | Optional | String | Directory where to store the CSV stats files. Defaults to `target/test-data`. |
 | **data.coverage.dir** | Optional | String | Directory where to store the CSV coverage data files. Defaults to `target/coverage-data`. |
+| **logToFile** | Optional | Boolean | If 'true', log messages will be printed to the file indicated in the `log.path` property.  Defaults to `false`. |
+| **log.path** | Optional | String | Path to log file. Don't set a file extension, as RESTest will set .log extension by default. |
 | **numtotaltestcases** | Optional | Integer | Total number of test cases to generate. Setting it to -1 will make RESTest to never stop. Defaults to `-1`. |
 | **delay** | Optional | Integer | Delay in seconds between iterations. Each iteration executed `numtestcases * number of operations tested` test cases. Set it to -1 to disable delay. Defaults to `-1`. |
 | **faulty.ratio** | Optional | Float | Ratio (0-1) of faulty test cases to generate. A *faulty test case* is one that uses invalid request data and therefore expects a client error response from the API (4XX status code). Defaults to `0.1`.  |

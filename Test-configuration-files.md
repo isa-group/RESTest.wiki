@@ -39,8 +39,7 @@ Next you can find an example of a test configuration file including the four set
 auth: # Authentication data
   required: true
   queryParams:
-  - name: apikey
-    value: asdf1234
+    apikey: adsf1234
 testConfiguration: # Operations under test. For each, you can set...
   testPaths:
   - testPath: /endpoint/path
@@ -83,8 +82,7 @@ RESTest supports several authentication schemes, namely: API Keys, Bearer tokens
 auth:
   required: true
   queryParams: 
-    - name: key
-      value: <YOUR_API_KEY>
+    <parameter_name>: <YOUR_API_KEY>
 ```
 
 ### Bearer token
@@ -92,8 +90,7 @@ auth:
 auth:
   required: true
   headerParams: 
-    - name: Authentication
-      value: Bearer <YOUR_TOKEN>
+    Authorization: Bearer <YOUR_TOKEN>
 ```
 
 ### HTTP Basic
@@ -102,8 +99,7 @@ auth:
 auth:
   required: true
   headerParams: 
-    - name: Authorization
-      value: Basic <Base64 encoding of <username>:<password>>
+    Authorization: Basic <Base64 encoding of <username>:<password>>
 ```
 
 <!--### Using JSON files to store your keys/tokens

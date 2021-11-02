@@ -25,6 +25,7 @@
    1. [RandomBoundaryString](#randomboundarystring)
    1. [BoundaryNumber](#boundarynumber)
    1. [RandomBoundaryNumber](#randomboundarynumber)
+   1. [SemanticGenerator(ARTE)](#SemanticGenerator(ARTE))
 
 ## Test configuration files
 Test configuration files include information needed to test an API that is not present in the OAS document, namely:
@@ -704,7 +705,7 @@ Same as [BoundaryNumber](#boundarynumber), but it uses a [RandomInputValue](#ran
 ...
 ````
 
-### SemanticGenerator (ARTE)
+### SemanticGenerator(ARTE)
 RESTest supports the automatic generation of realistic input values for the parameters of an API by using **ARTE** (Automated generation of Realistic Test inputs), an approach that generates these realistic values by applying Natural Language Processing (NLP), search-based and knowledge extraction techniques.
 
 More specifically, ARTE analyzes both the name and description of the parameters of an OpenAPI specification (along with other constraints, such as regular expressions or minimum and maximum values) to query a knowledge base. By default, ARTE relies on [DBpedia version 2016-10](http://downloads.dbpedia.org/2016-10/).

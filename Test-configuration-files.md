@@ -743,9 +743,9 @@ ARTE extracts these values by automatically generating SPARQL queries. For insta
 
 ````sparql
 SELECT DISTINCT ?title  ?pages ?isbn WHERE {
- ?subject <http://dbpedia.org/property/title> ?title ;
-        <http://dbpedia.org/ontology/numberOfPages> ?pages ;
-        <http://dbpedia.org/ontology/isbn> ?isbn .
+ ?subject <http://dbpedia.org/property/title>         ?title ;
+          <http://dbpedia.org/ontology/numberOfPages> ?pages ;
+          <http://dbpedia.org/ontology/isbn>          ?isbn .
  FILTER (?pages >= 100)
  FILTER regex(str(?isbn), '^([0-9]*[-| ]){4}[0-9]*$')
 }

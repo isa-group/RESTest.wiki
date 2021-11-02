@@ -25,7 +25,6 @@
    1. [RandomBoundaryString](#randomboundarystring)
    1. [BoundaryNumber](#boundarynumber)
    1. [RandomBoundaryNumber](#randomboundarynumber)
-   1. [SemanticGenerator(ARTE)](#SemanticGenerator(ARTE))
 
 ## Test configuration files
 Test configuration files include information needed to test an API that is not present in the OAS document, namely:

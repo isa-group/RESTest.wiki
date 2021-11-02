@@ -745,7 +745,6 @@ ARTE extracts these values by automatically generating SPARQL queries. For insta
 
 #### Example
 ````yaml
-...
 SELECT DISTINCT ?title  ?pages ?isbn WHERE {
  ?subject <http://dbpedia.org/property/title> ?title ;
         <http://dbpedia.org/ontology/numberOfPages> ?pages ;
@@ -753,7 +752,6 @@ SELECT DISTINCT ?title  ?pages ?isbn WHERE {
  FILTER (?pages >= 100)
  FILTER regex(str(?isbn), '^([0-9]*[-| ]){4}[0-9]*$')
 }
-...
 ````
 Where http://dbpedia.org/property/title, http://dbpedia.org/ontology/numberOfPages and http://dbpedia.org/ontology/isbn are predicates representative of the parameters. By leveraging the information provided by the OAS specification, ARTE applies additional filters to restrict the minimum number of pages and obtain only those titles whose isbn match the regular expression. The table below shows an example of the values returned by this query:
 

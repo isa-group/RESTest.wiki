@@ -788,7 +788,7 @@ This step is useful when ARTE generates input values in different formats, such 
 
 If this option is enabled, ARTE will try to automatically generate a regular expression at the end of each iteration of RESTest (whose length in terms of API request is indicated by the parameter ``testperoperation`` of the ``.properties`` file).
 
-During this step, ARTE receives the following parameters:
+During this step, ARTE receives the following parameters, that must be specified in the ``.properties`` file:
 
 * **learnRegex**: Of type ``boolean``. This parameter indicates whether ARTE should try to automatically try to infer a regular expression for the semantic parameters at the end of every RESTest iteration. **Default**: false.
 * **secondPredicateSearch**: Of type ``boolean``. It indicates whether we want ARTE to use the automatically generated regular expression to search for additional input values in the knowledge base. This parameter has no effect if learnRegex has been set to false. **Default**: false

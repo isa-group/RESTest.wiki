@@ -707,7 +707,7 @@ Same as [BoundaryNumber](#boundarynumber), but it uses a [RandomInputValue](#ran
 ### SemanticGenerator (ARTE)
 RESTest supports the automatic generation of realistic input values for the parameters of an API by using **ARTE** (Automated generation of Realistic Test inputs), an approach that generates these realistic values by applying Natural Language Processing (NLP), search-based and knowledge extraction techniques.
 
-More specifically, ARTE analyzes both the name and description of the parameters of an OpenAPI specification (along with other constraints, such as regular expressions or minimum and maximum values) to query a knowledge base. By default, ARTE relies on [DBpedia version 2016-10] (http://downloads.dbpedia.org/2016-10/).
+More specifically, ARTE analyzes both the name and description of the parameters of an OpenAPI specification (along with other constraints, such as regular expressions or minimum and maximum values) to query a knowledge base. By default, ARTE relies on [DBpedia version 2016-10](http://downloads.dbpedia.org/2016-10/).
 
 The main method for executing ARTE can be found at src/main/java/es.us.isa.restest/inputs/semantic/ARTEInputGenerator.java. This method must be provided with a .properties file containing both the path to the OpenAPI specification file and a configuration file in which the user must specify the parameters for which he wants ARTE to generate values for. For example, if we want to generate inputs for the isbn parameter, we must change the generator type of this parameter to ``SemanticParameter`` as shown below:
 
@@ -770,12 +770,12 @@ The generation of initial values with ARTE receives the following configuration 
 * **minSupport**: Of type ``integer``. When exploring the target knowledge base, ARTE analyzes several predicates, keeping the first one whose support is equal or greater than the value of this parameter. The support of a predicate is the unique number of RDF triples containing it. Default: 20.
 * **threshold**: Of type ``integer``. Minimum number of unique input values per parameter necessary to consider the parameter as satisfied. If during the execution of an automatically generated query, this threshold is not achieved for a subset of parameters, a new query is generated containing exclusively the parameters that have not been satisfied. For instance, if for the previous example of SPARQL query, the threshold is not achieved for the parameters title and pages, a new query is generated containing exclusively these 2 parameters. On the other hand, if the threshold is not achieved for none of the parameters, ARTE will execute a number of queries equal to the number of parameters, each containing all predicates but one, isolating the parameter whose discarding would result in a greater number of results for the remaining ones. This query decomposition process continues until all parameters have been satisfied or until all predicates are executed in isolation. Default: 100.
 * **limit**: Of type ``integer``. Maximum number of values to extract per parameter. If its value is null, ARTE will ignore this parameter. Default: null.	
-* **szEndpoint**: Of type ``string``. Endpoint of the knowledge base to leverage.  By default, ARTE relies on [DBpedia version 2016-10] (http://downloads.dbpedia.org/2016-10/).
+* **szEndpoint**: Of type ``string``. Endpoint of the knowledge base to leverage.  By default, ARTE relies on [DBpedia version 2016-10](http://downloads.dbpedia.org/2016-10/).
 
 #### Automated Generation of regular expressions
 While executing RESTest, ARTE automatically obtains feedback from API responses and classify the obtained input values as valid or invalid. Optionally, ARTE can automatically generate a regular expression that matches only the valid values and use it to filter out the invalid ones. Furthermore, this regular expression can be used by ARTE to extract additional input values for each parameter.
 
-This step is useful when ARTE generates input values in different formats, such as country codes of length 2 and 3, or urls starting with https or www, with the API under test accepting only one of them. 
+This step is useful when ARTE generates input values in different formats, such as country codes of length 2 and 3, or urls starting with https or www, with the API under test accepting only one of them.
 
 If this option is enabled, ARTE will try to automatically generate a regular expression at the end of each iteration of RESTest (whose length in terms of API request is indicated by the parameter ``testperoperation`` of the .properties file).
 

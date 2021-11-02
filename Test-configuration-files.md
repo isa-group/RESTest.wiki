@@ -774,7 +774,7 @@ While executing RESTest, ARTE automatically obtains feedback from API responses 
 
 This step is useful when ARTE generates input values in different formats, such as country codes of length 2 and 3, or urls starting with https or www, with the API under test accepting only one of them.
 
-If this option is enabled, ARTE will try to automatically generate a regular expression at the end of each iteration of RESTest (whose length in terms of API request is indicated by the parameter ``testperoperation`` of the .properties file).
+If this option is enabled, ARTE will try to automatically generate a regular expression at the end of each iteration of RESTest (whose length in terms of API request is indicated by the parameter ``testperoperation`` of the ``.properties`` file).
 
 During this step, ARTE receives the following parameters:
 

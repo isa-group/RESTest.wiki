@@ -781,7 +781,12 @@ The generation of initial values with ARTE receives the following configuration 
 * **limit**: Of type ``integer``. Maximum number of values to extract per parameter. If its value is null, ARTE will ignore this parameter. **Default**: null.	
 * **szEndpoint**: Of type ``string``. Endpoint of the knowledge base to leverage.  By default, ARTE relies on [DBpedia version 2016-10](http://downloads.dbpedia.org/2016-10/).
 
-    
+|             Default values           	             	|
+|:------------------------------------:	|:-----------:	|
+|     maxNumberOfPredicatesSelected    	|     5       	|
+|     minSupport                       	|     20      	|
+|     threshold                        	|     100     	|
+|     limit                            	|     null    	|
 
 #### Automated Generation of regular expressions
 While executing RESTest, ARTE automatically obtains feedback from API responses and classify the obtained input values as valid or invalid. Optionally, ARTE can automatically generate a regular expression that matches only the valid values and use it to filter out the invalid ones. Furthermore, this regular expression can be used by ARTE to extract additional input values for each parameter.

@@ -781,6 +781,8 @@ The generation of initial values with ARTE receives the following configuration 
 * **limit**: Of type ``integer``. Maximum number of values to extract per parameter. If its value is null, ARTE will ignore this parameter. **Default**: null.	
 * **szEndpoint**: Of type ``string``. Endpoint of the knowledge base to leverage.  By default, ARTE relies on [DBpedia version 2016-10](http://downloads.dbpedia.org/2016-10/).
 
+The default values for these parameters are shown in the Table below
+
 |            Parameter name          	| Default value |
 |:------------------------------------:	|:-----------:	|
 |     maxNumberOfPredicatesSelected    	|     5       	|

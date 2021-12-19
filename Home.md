@@ -35,6 +35,7 @@ Here you can find the full documentation of RESTest, divided into the [User manu
             1. [RandomBoundaryString](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#randomboundarystring)
             1. [BoundaryNumber](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#boundarynumber)
             1. [RandomBoundaryNumber](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#randomboundarynumber)
+            1. [SemanticGenerator (ARTE)](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#semanticgenerator-arte)
     1. [RESTest configuration files](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files)
         1. [Properties files: configuring RESTest execution](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files#properties-files-configuring-restest-execution)
         1. [Parameters](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files#parameters)

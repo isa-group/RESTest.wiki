@@ -86,12 +86,58 @@ auth:
     <parameter_name>: <YOUR_API_KEY>
 ```
 
+Alternatively, you can also create an auth file, locate it under  `src/test/resources/auth/<API>/<apikeys>.json` and specify it in the testConf as follows:
+
+```yaml
+auth:
+  required: true
+  apiKeysPath: <API>/<apikeys>.json
+```
+
+The format of this file should be as follows:
+
+```json
+{
+	"apikey_param_name_1": [
+		"apikey_param_value_11",
+		"apikey_param_value_12"
+	],
+	"apikey_param_name_2": [
+		"apikey_param_value_21",
+		"apikey_param_value_22"
+	]
+}
+```
+
 ### Bearer token
 ```yaml
 auth:
   required: true
   headerParams: 
     Authorization: Bearer <YOUR_TOKEN>
+```
+
+Alternatively, you can also create an auth file, locate it under  `src/test/resources/auth/<API>/<headers>.json` and specify it in the testConf as follows:
+
+```yaml
+auth:
+  required: true
+  headersPath: <API>/<headers>.json
+```
+
+The format of this file should be as follows:
+
+```json
+{
+	"header_param_name_1": [
+		"header_param_value_11",
+		"header_param_value_12"
+	],
+	"header_param_name_2": [
+		"header_param_value_21",
+		"header_param_value_22"
+	]
+}
 ```
 
 ### HTTP Basic

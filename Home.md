@@ -2,9 +2,8 @@ Here you can find the full documentation of RESTest, divided into the [User manu
 
 # Table of contents
 
-
-1. [RESTest Overview](https://github.com/isa-group/RESTest/wiki/RESTest%20Overview)
 1. [Home](https://github.com/isa-group/RESTest/wiki)
+1. [RESTest Overview](https://github.com/isa-group/RESTest/wiki/RESTest%20Overview)
 1. [User manual](https://github.com/isa-group/RESTest/wiki/User-manual)
     1. [Inter-parameter dependencies](https://github.com/isa-group/RESTest/wiki/Inter-parameter-dependencies)
         1. [What are inter-parameter dependencies?](https://github.com/isa-group/RESTest/wiki/Inter-parameter-dependencies#what-are-inter-parameter-dependencies)

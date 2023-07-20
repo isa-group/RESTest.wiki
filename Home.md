@@ -1,6 +1,6 @@
 Here you can find the full documentation of RESTest, divided into the [User manual](https://github.com/isa-group/RESTest/wiki/User-manual) and the [Developer's guide](https://github.com/isa-group/RESTest/wiki/Developer's-guide). However, we suggest you take a look first at the [Quickstart guide](https://github.com/isa-group/RESTest/tree/develop#quickstart-guide) from the README.
 
-## Table of contents
+# Table of contents
 
 
 1. [RESTest Overview](https://github.com/isa-group/RESTest/wiki/overview)

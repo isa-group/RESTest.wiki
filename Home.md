@@ -62,3 +62,8 @@ Here you can find the full documentation of RESTest, divided into the [User manu
          1. [Write unit test cases for every new functionality](https://github.com/isa-group/RESTest/wiki/Conventions-and-good-practices#write-unit-test-cases-for-every-new-functionality)
          1. [Document your code responsibly](https://github.com/isa-group/RESTest/wiki/Conventions-and-good-practices#document-your-code-responsibly)
          1. [Use SonarLint to avoid bugs, vulnerabilities and bad smells](https://github.com/isa-group/RESTest/wiki/Conventions-and-good-practices#use-sonarlint-to-avoid-bugs-vulnerabilities-and-bad-smells)
+
+# Contributions
+This wiki is open to contributions from the community. If you wish to add additional information, correct any errors, or share your own experiences with RESTest, we invite you to collaborate. Together, we will make this wiki a valuable reference for anyone interested in API testing with RESTest!
+
+I hope this introduction serves as a starting point for creating your GitHub wiki about RESTest. Remember, you can expand and customize the content according to your needs and the focus you want to give it. Good luck with your project! If you have any more questions or need further assistance, feel free to ask.

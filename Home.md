@@ -2,6 +2,8 @@ Here you can find the full documentation of RESTest, divided into the [User manu
 
 ## Table of contents
 
+
+1. [Prueba](https://github.com/isa-group/RESTest/wiki/arquitectura)
 1. [Home](https://github.com/isa-group/RESTest/wiki)
 1. [User manual](https://github.com/isa-group/RESTest/wiki/User-manual)
     1. [Inter-parameter dependencies](https://github.com/isa-group/RESTest/wiki/Inter-parameter-dependencies)

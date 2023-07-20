@@ -21,18 +21,6 @@ Key features of RESTest:
 
 If you decide to use RESTest for testing your RESTful APIs, you can benefit from its advanced capabilities, flexibility, and support for various testing approaches. Whether you are conducting offline or online testing, RESTest can help you ensure the reliability and correctness of your API endpoints. Additionally, its integration with other testing frameworks simplifies the adoption and execution of test cases, further streamlining the testing process.
 
-# Objectives of this wiki
-In this wiki, we aim to guide our readers in effectively using RESTest to test and validate their own RESTful APIs. We will cover everything from the basics to more advanced functionalities, with examples and use cases to fully understand how to make the most out of this tool.
 
-# Wiki content
-Throughout this wiki, we will explore the following topics:
-
-Installation and configuration of RESTest.
-Getting started: Making a basic request to an API.
-Working with HTTP methods: GET, POST, PUT, DELETE, and more.
-API authentication and token handling.
-Advanced testing: Parameterization, assertions, and complex scenarios.
-Integrating RESTest into development workflows.
-Tips and best practices to optimize the use of RESTest.
 
 

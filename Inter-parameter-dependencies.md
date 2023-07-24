@@ -7,13 +7,13 @@ RESTest addresses this challenge by enabling developers to define rules and rest
 # Table of contents
 1. [What are inter-parameter dependencies?](#what-are-inter-parameter-dependencies)
 1. [IDL: describing inter-parameter dependencies](#idl-describing-inter-parameter-dependencies)
-    1. [Requires](#requires)
-    1. [Or](#or)
-    1. [OnlyOne](#onlyOne)
-    1. [AllOrNone](#allOrNone)
-    1. [ZeroOrOne](#zeroOrOne)
-    1. [Arithmetic/Relational](#arithmetic/relational)
-    1. [Complex](#complex)
+    * [Requires](#requires)
+    * [Or](#or)
+    * [OnlyOne](#onlyOne)
+    * [AllOrNone](#allOrNone)
+    * [ZeroOrOne](#zeroOrOne)
+    * [Arithmetic/Relational](#arithmetic/relational)
+    * [Complex](#complex)
 1. [IDL4OAS: including dependencies in an OAS document](#idl4oas-including-dependencies-in-an-oas-document)
 
 # What are inter-parameter dependencies?

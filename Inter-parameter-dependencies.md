@@ -92,6 +92,23 @@ by several businesses, in which case the sum of the percentages cannot be greate
 than 100, i.e. owner.percentage + owner2.percentage + owner3.percentage + owner4.percentage <= 100.
 
 
+## Complex
+
+These dependencies involve two or more of the types of constraints
+previously presented. Based on our results, they are typically formed by a combination of Requires and OnlyOne dependencies. 
+
+For example, in the Tumblr API, when creating a new post, if the type
+parameter is set to ‘video’, then either embed or data must be specified, but not
+both, i.e. type=video → OnlyOne(embed, data). Figure 6 shows an extract of
+the documentation of the search operation in the Foursquare API. As illustrated,
+if intent is set to ‘browse’, then either ll and radius are present or sw and
+ne are present, i.e. intent=browse → OnlyOne((ll ∧ radius),(sw ∧ ne)).
+
+##
+
+
+In conclusion, we can categorize the dependencies between parameters of commercial APIs into each of the types we have previously explained.
+
 ```
 IF videoDefinition THEN type=='video';                      // Requires
 Or(query, type);                                            // Or

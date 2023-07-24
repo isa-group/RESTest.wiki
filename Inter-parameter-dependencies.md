@@ -17,11 +17,12 @@ Inter-parameter dependencies are **constraints that restrict the way in which tw
 
 # IDL: describing inter-parameter dependencies
 
-Automatically generating test cases without managing inter-parameter dependencies is hardly possible in practice. To approach this issue, you can formally specify the inter-parameter dependencies present in the API using *Inter-parameter Dependency Language* (IDL), a DSL designed to support [all types of inter-parameter dependencies found in practice](https://www.researchgate.net/publication/336816181_A_Catalogue_of_Inter-parameter_Dependencies_in_RESTful_Web_APIs). Then, these dependencies will be taken into account when generating test cases.
+Automatically generating test cases without considering inter-parameter dependencies can be challenging in practice. To address this issue, you can formally specify the inter-parameter dependencies present in the API using the *Inter-parameter Dependency Language* (IDL), a Domain-Specific Language (DSL) designed to support [various types of inter-parameter dependencies commonly encountered in real-world scenarios]((https://www.researchgate.net/publication/336816181_A_Catalogue_of_Inter-parameter_Dependencies_in_RESTful_Web_APIs). By doing so, these dependencies will be taken into account during the test case generation process.
 
-Following are some examples of dependencies described in IDL. 
+The following are some examples of dependencies described in IDL.
 
 ## Requires
+
 The presence of a parameter p1 in an API call requires the presence of
 another parameter p2, denoted as p1 → p2. 
 

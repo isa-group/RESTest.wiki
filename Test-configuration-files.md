@@ -399,13 +399,20 @@ The RandomEnglishWordGenerator is a powerful tool for generating random words or
 ***
 
 ### RandomNumber
-It generates a random number, which could be an integer or a floating-point number.
+
+The RandomNumberGenerator is a versatile tool that generates random numbers, which can be either integers or floating-point numbers. This generator supports various number types, such as int32, int64, double, long, float, and number.
+
 #### Required parameters
-* **type**: the type of the number. Possible values are ``integer``, ``int32``, ``int64``, ``double``, ``number``, ``long`` or ``float``.
+
+* **type**: Specifies the type of the number to be generated. The possible values are: ``integer``, ``int32``, ``int64``, ``double``, ``number``, ``long`` or ``float``.
+
 #### Optional parameters
+
 * **min**: the minimum value that can be generated. Defaults to the minimum possible value of the number type.
 * **max**. the maximum value than can be generated. Defaults to the maximum possible value of the number type.
+
 #### Example
+
 ````yaml
 ...
 

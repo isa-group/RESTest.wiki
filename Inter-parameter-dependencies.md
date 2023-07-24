@@ -7,7 +7,7 @@ RESTest addresses this challenge by enabling developers to define rules and rest
 # Table of contents
 1. [What are inter-parameter dependencies?](#what-are-inter-parameter-dependencies)
 1. [IDL: describing inter-parameter dependencies](#idl-describing-inter-parameter-dependencies)
-* [Requires](##requires)
+1. [Requires](#requires)
 1. [IDL4OAS: including dependencies in an OAS document](#idl4oas-including-dependencies-in-an-oas-document)
 
 # What are inter-parameter dependencies?

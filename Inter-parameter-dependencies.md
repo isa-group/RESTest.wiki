@@ -38,6 +38,29 @@ one of the parameters from date, envelope ids or transaction ids must be
 submitted in the API call when retrieving the status of several envelopes, i.e.
 Or(from date, envelope ids, transaction ids).
 
+## OnlyOne
+
+Given a set of parameters p1, p2, . . . , pn, one, and only one of them
+must be included in the API call, denoted as OnlyOne(p1, p2, . . . , pn). 
+
+For example, in the Twilio SMS API, when retrieving the messages of a particular account, either the parameter MessagingServiceSid or the parameter
+From must be included, but not both at the same time, i.e. OnlyOne(MessagingServiceSid, From). Similarly, when deleting a picture in the PicPlz API, only
+one of the parameters id, longurl id or shorturl id must be submitted in the
+API call, i.e. OnlyOne(id, longurl id, shorturl id).
+
+
+## AllOrNone
+
+Given a set of parameters p_1, p_2, . . . , p_n, either all of them are
+provided or none of them, denoted as AllOrNone(p1, p2, . . . , pn).
+
+In the GitHub API, for example, the operation to obtain information about
+a user accepts two optional parameters, subject type and subject id, and
+they must be used together, i.e. AllOrNone(subject type, subject id). In the
+payments API Stripe, when creating a Stock Keeping Unit (a specific version of
+a product, used to manage the inventory of a store), if inventory.type is set
+to ‘finite’, then inventory.quantity must be present, and vice versa, i.e.
+AllOrNone(inventory.type=finite, inventory.quantity).
 
 ```
 IF videoDefinition THEN type=='video';                      // Requires

@@ -124,7 +124,11 @@ To know more, visit the [IDL repository](https://github.com/isa-group/IDL) and t
 
 # IDL4OAS: including dependencies in an OAS document
 
-You can include the definition of the IDL dependencies within an OAS document using the IDL4OAS extension, like this:
+IDL4OAS stands for "Interface Description Language for OpenAPI Specification," and it refers to a method of including dependencies in an OpenAPI Specification (OAS) document.
+
+In traditional OpenAPI documents, dependencies between parameters were not directly supported. However, with the introduction of IDL4OAS, developers now have a way to express dependencies explicitly in the OAS document. 
+
+Below, we can see an example in which dependencies between query parameters are included.
 
 ```yaml
   /example/path:

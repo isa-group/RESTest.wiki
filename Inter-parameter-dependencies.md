@@ -51,7 +51,7 @@ API call, i.e. OnlyOne(id, longurl id, shorturl id).
 
 ## AllOrNone
 
-Given a set of parameters p_1, p_2, . . . , p_n, either all of them are
+Given a set of parameters p1, p2, . . . , pn, either all of them are
 provided or none of them, denoted as AllOrNone(p1, p2, . . . , pn).
 
 In the GitHub API, for example, the operation to obtain information about

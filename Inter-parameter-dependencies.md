@@ -62,6 +62,37 @@ a product, used to manage the inventory of a store), if inventory.type is set
 to ‘finite’, then inventory.quantity must be present, and vice versa, i.e.
 AllOrNone(inventory.type=finite, inventory.quantity).
 
+
+## ZeroOrOne
+
+Given a set of parameters p1, p2, . . . , pn, zero or one can be present
+in the API call, denoted as ZeroOrOne(p1, p2, . . . , pn). 
+
+Interestingly, about one third of the occurrences of this dependency type
+were found in YouTube, where filtering by a video ID in the search operation
+restricts the allowed parameters it can be combined with to only 8, as shown
+in Figure 5. Since the operation accepts other 22 optional parameters, they are
+related to the video ID parameter by means of ZeroOrOne dependencies, e.g.
+ZeroOrOne(relatedToVideoId, topicId). Other examples of this dependency
+type include those where the use of a parameter restricts the allowed values
+of another parameter, like in the Google Maps API: when searching for places
+nearby, if radius is present, then rankby cannot be set to ‘distance’, i.e.
+ZeroOrOne(radius, rankby=distance).
+
+## Arithmetic/Relational
+
+Given a set of parameters p1, p2, . . . , pn, they are related by means of arithmetic and/or relational constraints, e.g. p1 + p2 > p3.
+
+As an example, in the GeoNames API, when retrieving information about
+cities, the north parameter must be greater than the south parameter for the
+API to return meaningful results, i.e. north > south (north, east, south and
+west are the coordinates of a bounding box conforming the search area). In the
+payments API Forte, when creating a merchant application, this can be owned
+by several businesses, in which case the sum of the percentages cannot be greater
+than 100, i.e. owner.percentage + owner2.percentage + owner3.percentage
++ owner4.percentage <= 100.
+
+
 ```
 IF videoDefinition THEN type=='video';                      // Requires
 Or(query, type);                                            // Or

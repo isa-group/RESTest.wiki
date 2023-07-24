@@ -242,13 +242,18 @@ Testers might be interested in testing some parameters more thoroughly than othe
 RESTest offers a comprehensive set of generators that create parameter values for each API request. While the test configuration file generator assigns a default generator for each parameter, we highly recommend customizing the setup of these generators to align with your specific requirements. The following generators are provided:
 
 
-### InputValueIterator
-The class InputValueIterator is a data generator that iterates through a list of strings and provides them sequentially. When you instantiate this class with a list of strings as a data dictionary, the generator iterates through the list and returns each string in order, one after the other, each time a value is requested. When it reaches the end of the list, the generator automatically resets itself to provide values from the beginning again.
+### InputValue
+
+The class InputValue is a data generator that iterates through a list of strings and provides them sequentially. When you instantiate this class with a list of strings as a data dictionary, the generator iterates through the list and returns each string in order, one after the other, each time a value is requested. When it reaches the end of the list, the generator automatically resets itself to provide values from the beginning again.
 
 This generator is particularly useful when you need predefined data in the form of strings and require a specific sequence of these values for systematic and repetitive testing. By using InputValueIterator, you can ensure that the test data is presented in an orderly and controlled manner, which facilitates the testing process and improves consistency in the obtained results.
+
 #### Required parameters
+
 * **values**: the list of strings that will be iterated.
+
 #### Example
+
 ````yaml
 ...
 
@@ -273,15 +278,26 @@ This generator is particularly useful when you need predefined data in the form 
 ***
 
 ### RandomInputValue
-It iterates a list of strings and provides those in a random order. You can specify the strings as a list of values or you can provide the path to a CSV file where you store the possible values. This generator supports strings and files as values; you have to provide the paths to the files you want to include in the generator.
-#### Required parameters
-You must only provide either **values** or **csv**. If you provide both parameters, the generator will only take into account the last one you supply.
-* **values**: the list of strings - or the paths to the files - that will be iterated.
-* **csv**: the path to the CSV file where you store the values to be iterated.
-#### Optional parameters
-* **minValues**: In case the parameter accepts a list of values, you can specify a minimum of values to be included in the response. Defaults to 1.
-* **maxValues**: In case the parameter accepts a list of values, you can specify a maximum of values to be included in the response. Defaults to 1.
-* **separator**: In case the parameter accepts a list of values, you can specify the separator that delimits the values. Defaults to ','.
+
+The Random Input Value Iterator is a data generator that iterates through a list of strings and provides them in a random order. You have the flexibility to specify the strings either as a list of values or by providing the path to a CSV file where the possible values are stored. This generator supports both strings and files as values, but you must provide the paths to the files you want to include in the generator.
+
+#### Required Parameters
+
+When using the Random Input Value Iterator, it's essential to provide either values or csv. In the case of providing both parameters, the generator will only consider the last one you supply. The parameters are defined as follows:
+
+* **values**: The list of strings or the paths to the files that will be iterated.
+* **csv**: The path to the CSV file where you store the values to be iterated.
+
+#### Optional Parameters
+
+The Random Input Value Iterator offers the following optional parameters to further customize its behavior:
+
+* **minValues**: If the parameter accepts a list of values, you can specify the minimum number of values to be included in the response. By default, it is set to 1.
+* **maxValues**: If the parameter accepts a list of values, you can specify the maximum number of values to be included in the response. The default value is also 1.
+* **separator**: In case the parameter accepts a list of values, you can specify the separator that delimits the values. The default separator is ','.
+
+By leveraging the Random Input Value Iterator with the appropriate parameters, you can easily generate randomized test data from a list of strings or CSV files, enhancing the variety and coverage of your API testing scenarios.
+
 #### Example 1 - List of strings
 ````yaml
 ...

@@ -438,14 +438,22 @@ The RandomNumberGenerator is a versatile tool that generates random numbers, whi
 ***
 
 ### RandomDate
-It generates a random date.
+
+The RandomDateGenerator is a powerful tool that generates random dates within specified date ranges. It offers flexibility to set the start and end dates, either as specific dates or as relative days from today using the ``startDays`` and ``endDays`` parameters. The generator provides dates in the format specified, which defaults to "yyyy-MM-dd HH:mm:ss."
+
 #### Optional parameters
+
 You must not provide both **startDate** and **fromToday** parameters. If you provide both, the generator will only take into account the last one you supply.
+
 * **startDate**: specifies the minimum date that can be generated. The date format must be ``yyyy-MM-dd``. Defaults to ten years ago from today.
 * **endDate**: specifies the maximum date that can be generated. The date format must be ``yyyy-MM-dd``. Defaults to two years from today.
 * **fromToday**: a boolean to specify the start date - that is, the minimum date to be generated - as today's date. Defaults to ``false``.
 * **format**: the format of the dates to be generated. Defaults to ``yyyy-MM-dd HH:mm:ss``.
+* **startDays**: An integer parameter specifying the number of days from today to set the minimum date for generating random dates.
+* **endDays**:  An integer parameter specifying the number of days from today to set the maximum date for generating random dates.
+
 #### Example
+
 ````yaml
 ...
 

@@ -11,7 +11,7 @@
       1. [Using JSON files: GitHub authorization - OAuth Bearer](#using-json-files-github-authorization---oauth-bearer) -->
 1. [Parameter weights](#parameter-weights)
 1. [Test data generators](#test-data-generators)
-   1. [InputValue](#inputvalue)
+   1. [InputValueIterator ](#inputvalueiterator )
    1. [RandomInputValue](#randominputvalue)
    1. [RandomEnglishWord](#randomenglishword)
    1. [RandomNumber](#randomnumber)
@@ -237,10 +237,15 @@ auth:
 ## Parameter weights
 Testers might be interested in testing some parameters more thoroughly than others, for example, those more used in practice. Weights allow to do so. A weight is a real number in the range [0,1]. The higher the weight of a parameter, the more frequently it will be used in test cases. By default, all parameters have a weight of 0.5.
 
-## Test data generators
-RESTest provides a set of generators which create parameter values for each API request. The test configuration file generator assigns a default generator for each parameter, but we strongly recommend to modify the setup of the generators and adapt it to meet your needs. These are the supplied generators:
-### InputValue
-This generator iterates a list of strings and provides those sequentially.
+## Test Data Generators
+
+RESTest offers a comprehensive set of generators that create parameter values for each API request. While the test configuration file generator assigns a default generator for each parameter, we highly recommend customizing the setup of these generators to align with your specific requirements. The following generators are provided:
+
+
+### InputValueIterator
+The class InputValueIterator is a data generator that iterates through a list of strings and provides them sequentially. When you instantiate this class with a list of strings as a data dictionary, the generator iterates through the list and returns each string in order, one after the other, each time a value is requested. When it reaches the end of the list, the generator automatically resets itself to provide values from the beginning again.
+
+This generator is particularly useful when you need predefined data in the form of strings and require a specific sequence of these values for systematic and repetitive testing. By using InputValueIterator, you can ensure that the test data is presented in an orderly and controlled manner, which facilitates the testing process and improves consistency in the obtained results.
 #### Required parameters
 * **values**: the list of strings that will be iterated.
 #### Example

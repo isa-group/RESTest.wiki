@@ -365,10 +365,17 @@ By leveraging the Random Input Value Iterator with the appropriate parameters, y
 ***
 
 ### RandomEnglishWord
-It generates a random word - or sentence - in English.
+
+The RandomEnglishWordGenerator is a powerful tool for generating random words or sentences in English. Whether you need a single word or a complete sentence, this generator provides the flexibility to meet your requirements. By utilizing the extJWNL library and WordNet database, the generator ensures that the generated words are valid English words, adhering to proper linguistic rules.
+
 #### Optional parameters
-* **minWords**: The minimum number of words to be generated. Defaults to 1.
-* **maxWords**: The maximum number of words to be generated. Defaults to 1.
+
+* **minWords**: The minimum number of words to be included in the generated sentence. Defaults to 1.
+* **maxWords**: The maximum number of words to be included in the generated sentence. Defaults to 3.
+* **generateCompounds**: Set to true to generate words with compound forms, or false to generate single words only. Defaults to true.
+* **ignoreLinkingWords**: Set to true to exclude linking words from the generated output, or false to include them. Defaults to true.
+* **category**: The part of speech (NOUN, VERB, ADJECTIVE, ADVERB) to restrict the word generation. If not specified, it will be randomly selected.
+
 #### Example
 ````yaml
 ...

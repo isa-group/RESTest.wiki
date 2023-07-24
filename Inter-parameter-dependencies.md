@@ -1,3 +1,9 @@
+One of the prominent features of RESTest is its ability to support dependencies between parameters, allowing the definition of logical relationships among them and ensuring that requests meet the server's requirements.
+
+Proper management of parameter dependencies is crucial to ensure the coherence and security of an API. At times, certain parameters should only be valid or necessary if specific other parameters are provided. In other words, the value or existence of one parameter may depend on another. If these dependencies are not handled correctly, communication errors between the client and server may arise, leading to unexpected results or even API failures.
+
+RESTest addresses this challenge by enabling developers to define rules and restrictions for parameters based on their interrelationships. This means that logical conditions can be established for the values or existence of certain parameters, ensuring that requests sent to the API are consistent and comply with the server's specified requirements.
+
 # Table of contents
 1. [What are inter-parameter dependencies?](#what-are-inter-parameter-dependencies)
 1. [IDL: describing inter-parameter dependencies](#idl-describing-inter-parameter-dependencies)

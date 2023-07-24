@@ -15,18 +15,9 @@ Automatically generating test cases without managing inter-parameter dependencie
 
 Following are some examples of dependencies described in IDL. 
 
-## Requires.
+## Requires
 The presence of a parameter p1 in an API call requires the presence of
-another parameter p2, denoted as p1 → p2. As previously mentioned, p1 and p2
-can be generalized to groups of parameters and parameters’ assignments, e.g. a∧
-b = x → c∨d. Based on our results, this is the most common type of dependency
-in web APIs, representing 35% of all the dependencies identified in our study
-(Figure 4a), and being present in 47.5% of the subject APIs (Figure 4b). The
-syntactical analysis of API documentations revealed that the most frequently
-used linguistic patterns to describe this type of dependencies are “you must also
-set X”, “X must also be specified”, “only valid if X is” and “[yes,/required] if
-X is specified”. This type of dependency is equivalent to the requires cross-tree
-constraint in feature models.
+another parameter p2, denoted as p1 → p2. 
 
 As an example, in the Paypal Invoicing API, when creating a draft invoice, if the parameter custom.label is present, then custom.custom amount
 becomes required, i.e. custom.label → custom.custom amount. Similarly, in
@@ -35,7 +26,18 @@ the YouTube Data API, when searching for videos with a certain definition
 videoDefinition → type=video.
 
 
-## 
+## Or
+
+Given a set of parameters p1, p2, . . . , pn, one or more of them must be
+included in the API call, denoted as Or(p1, p2, . . . , pn). 
+
+As an example, when setting the information of a photo in the Flickr API,
+at least one of the parameters title or description must be provided, i.e.
+Or(title, description). Similarly, in the DocuSign eSignature API, at least
+one of the parameters from date, envelope ids or transaction ids must be
+submitted in the API call when retrieving the status of several envelopes, i.e.
+Or(from date, envelope ids, transaction ids).
+
 
 ```
 IF videoDefinition THEN type=='video';                      // Requires

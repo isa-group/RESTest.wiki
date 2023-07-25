@@ -589,15 +589,23 @@ You must provide either **values** or **files**, but not both. If you provide bo
 ***
 
 ### ObjectPerturbator
-From a given JSON object, this generator transforms the given one into another JSON object. This new object may be invalid - it's not guaranteed -.
+
+The ObjectPerturbator is a versatile tool designed to transform JSON objects, commonly used as inputs for API operations, into new JSON objects. These transformed objects may be invalid (but not guaranteed), enabling developers to test diverse data scenarios.
+
 #### Required parameters
+
 You must only provide either **object**, **stringObject** or **file**. If you provide more than one of these parameters together the generator will only take into account the last one you supply.
+
 * **object**: the JSON object that will be perturbed. You must specify the object in the `objectValues` parameter in YAML format - [see the example](#example-1---object) -.
 * **stringObject**: the JSON object that will be perturbed as a string.
 * **file**: the path to the JSON file that will be perturbed.
+
 #### Optional parameters
+
 * **singleOrder**: a boolean that specifies if the generator must only apply single-order perturbations. A single-order perturbation implies, for example, that only one mutation is applied at a time. Defaults to ``true``.
+
 #### Example 1 - Object
+
 ````yaml
 ...
 

@@ -512,10 +512,15 @@ The RandomRegExp is a tool that generates random strings that comply with a spec
 ***
 
 ### RandomBoolean
-It generates random boolean values.
+
+The RandomBooleanGenerator is a tool that generates random boolean values, representing true or false, based on a specified probability. It allows you to control the likelihood of getting true or false outcomes, making it useful for creating test scenarios with different probabilities.
+
 #### Optional parameters
-* **trueProbability**: sets the probability to generate a ``true`` value. It must be between 0 and 1. Defaults to 0,5.
+
+* **trueProbability**: Specifies the probability of generating a ```true`` value. The value should be between 0 and 1, where 0 means always false, and 1 means always true. By default, the probability is set to 0.5, resulting in an equal chance of getting true or false.
+
 #### Example
+
 ````yaml
 ...
 

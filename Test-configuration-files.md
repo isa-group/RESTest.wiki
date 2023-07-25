@@ -479,13 +479,20 @@ You must not provide both **startDate** and **fromToday** parameters. If you pro
 ***
 
 ### RandomRegExp
-It generates random values that match a regular expression.
+
+The RandomRegExp is a tool that generates random strings that comply with a specific regular expression. It allows you to create test data that matches string patterns defined by regular expressions.
+
 #### Required parameters
+
 * **regExp**: the regular expression that the generated values will match.
+
 #### Optional parameters
-* **minLength**: specifies the minimum length of a generated string. Defaults to 1.
-* **maxLength**: specifies the maximum length of a generated string. Defaults to 2<sup>31</sup> - 1.
+
+* **minLength**:  Specifies the minimum length of the generated string. By default, there is no minimum length set.
+* **maxLength**: Specifies the maximum length of the generated string. By default, there is no maximum length set.
+
 #### Example
+
 ````yaml
 ...
 

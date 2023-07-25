@@ -653,13 +653,22 @@ You must only provide either **object**, **stringObject** or **file**. If you pr
 ***
 
 ### RandomString
-It generates random strings.
+
+The RandomStringGenerator is a versatile tool that allows you to generate random strings based on specified parameters. It provides the flexibility to customize the length and character set of the generated strings.
+
+
+minLength: 
+maxLength: 
+includeAlphabetic: 
+includeNumbers: 
+includeSpecialCharacters: 
 #### Optional parameters
-* **minLength**: specifies the minimum length of a generated string. Defaults to 0.
-* **maxLength**: specifies the maximum length of a generated string. Defaults to 10.
-* **includeAlphabetic**: Defaults to ``true``. Set to ``false`` if you don't want to include alphabetic characters in the generated string. 
-* **includeNumbers**: Defaults to ``false``. Set to ``true`` if you want to include numeric characters in the generated string.
-* **includeSpecialCharacters**: Defaults to ``false``. Set to ``true`` if you want to include non-alphanumeric ASCII characters in the generated string.
+* **minLength**: Specifies the minimum length of the generated string. The default value is 0.
+* **maxLength**: Specifies the maximum length of the generated string. The default value is 10.
+* **includeAlphabetic**: A boolean parameter that determines whether to include alphabetic characters in the generated string. The default value is ``true``. Set to ``false`` if you want to exclude alphabetic characters from the generated string.
+* **includeNumbers**: A boolean parameter that determines whether to include numeric characters in the generated string. The default value is ``false``. Set to ``true`` if you want to include numeric characters in the generated string.
+* **includeSpecialCharacters**: A boolean parameter that determines whether to include non-alphanumeric ASCII characters in the generated string. The default value is ``false``. Set to ``true`` if you want to include special characters in the generated string.
+
 #### Example
 ````yaml
 ...
@@ -686,13 +695,17 @@ It generates random strings.
 ***
 
 ### BoundaryString
+
 This generator is used to test the range boundaries of a string parameter. It generates strings with ``minLength``, ``maxLength``, ``minLength + delta``, ``maxLength + delta``, ``minLength - delta`` - if it is a positive number - and ``maxLength - delta`` - if it is a positive number - lengths, and a string with a mean length - ``(minLength + maxLength) / 2`` -. These strings are stored in a list which is provided to an [InputValue](#inputvalue) generator.
+
 #### Optional parameters
+
 * **minLength**: it is the lower length boundary of the parameter. Defaults to 0.
 * **maxLength**: it is the upper length boundary of the parameter. Defaults to 1024.
 * **delta**: value added and substracted to ``minLength`` and ``maxLength``. Defaults to 2.
 * **includeEmptyString**. Defaults to ``true``. Set to ``false`` if you don't want the empty string ``""`` to be a possible returned value.
 * **includeNullCharacter**. Defaults to ``true``. Set to ``false`` if you don't want the null character ``"\0"`` to be a possible returned value.
+
 #### Example
 ````yaml
 ...

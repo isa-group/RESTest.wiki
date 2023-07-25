@@ -889,7 +889,6 @@ The ParameterGenerator is a utility generator designed to provide parameter valu
 * **operationPath**: The path of the API operation for which the parameter value will be generated.
 * **altParameterName**: An alternate name for the parameter, used if the primary parameter name is not found in the stateful data.
 * **altOperationPath**: An alternate path for the operation, used if the primary operation path is not found in the stateful data.
-* **spec**: The OpenAPI specification that contains the definition of the API operation for which the parameter value will be generated.
 * **defaultValue**: The default value for the parameter. If a valid value cannot be generated, this default value will be used.
 
 
@@ -915,6 +914,10 @@ testParameters:
 ````
 
 ***
+
+### DataMatching 
+
+The DataMatching class is a utility used by BodyGenerator and ParameterGenerator. Its purpose is to extract a potentially valid value for a parameter from a dictionary of values based on the operation method, operation path, and parameter name. This class is essential for providing valid values for parameters of specific API operations.
 
 
 ### SemanticGenerator (ARTE)

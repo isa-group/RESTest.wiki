@@ -704,15 +704,21 @@ includeSpecialCharacters:
 
 ### BoundaryString
 
-This generator is used to test the range boundaries of a string parameter. It generates strings with ``minLength``, ``maxLength``, ``minLength + delta``, ``maxLength + delta``, ``minLength - delta`` - if it is a positive number - and ``maxLength - delta`` - if it is a positive number - lengths, and a string with a mean length - ``(minLength + maxLength) / 2`` -. These strings are stored in a list which is provided to an [InputValue](#inputvalue) generator.
+The BoundaryString generator is a versatile utility designed to thoroughly test the range boundaries of a string parameter. By leveraging the specified configuration parameters, it creates a diverse list of strings with various lengths, covering key scenarios. This includes strings with lengths equal to minLength, maxLength, minLength + delta, maxLength + delta, minLength - delta (if positive), and maxLength - delta (if positive). Additionally, it generates a string with a mean length of (minLength + maxLength) / 2. These strings are intelligently stored in a list, which is then utilized by an [InputValue](#inputvalue) generator. This powerful combination allows developers to effectively examine edge cases and boundary conditions of APIs that accept string inputs, ensuring comprehensive testing and robustness validation.
+
+minLength: The lower boundary of the string length. Strings generated will have lengths equal to minLength, minLength + delta, and minLength - delta (if positive).
+maxLength: The upper boundary of the string length. Strings generated will have lengths equal to maxLength, maxLength + delta, and maxLength - delta (if positive).
+delta: 
+includeNullCharacter: Specifies whether to include the null character ("\0") in the generated list of strings. Defaults to true.
+
 
 #### Optional parameters
 
-* **minLength**: it is the lower length boundary of the parameter. Defaults to 0.
-* **maxLength**: it is the upper length boundary of the parameter. Defaults to 1024.
-* **delta**: value added and substracted to ``minLength`` and ``maxLength``. Defaults to 2.
-* **includeEmptyString**. Defaults to ``true``. Set to ``false`` if you don't want the empty string ``""`` to be a possible returned value.
-* **includeNullCharacter**. Defaults to ``true``. Set to ``false`` if you don't want the null character ``"\0"`` to be a possible returned value.
+* **minLength**: The lower boundary of the string length. Strings generated will have lengths equal to minLength, minLength + delta, and minLength - delta (if positive). Defaults to 0.
+* **maxLength**: The upper boundary of the string length. Strings generated will have lengths equal to maxLength, maxLength + delta, and maxLength - delta (if positive). Defaults to 1024.
+* **delta**:The value added and subtracted to ``minLength`` and ``maxLength``. This allows generating strings with lengths close to the specified boundaries. Defaults to 2.
+* **includeEmptyString**. Specifies whether to include an empty string (``""``) in the generated list of strings. Defaults to ``true``.
+* **includeNullCharacter**. Specifies whether to include the null character (``"\0"``) in the generated list of strings. Defaults to ``true``.`
 
 #### Example
 ````yaml

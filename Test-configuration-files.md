@@ -831,6 +831,51 @@ Same as [BoundaryNumber](#boundarynumber), but it uses a [RandomInputValue](#ran
 
 ...
 ````
+###FuzzingDictionary 
+
+El FuzzingDictionary es un generador de utilidades diseñado para proporcionar valores de fuzzing utilizados en pruebas de API. Proporciona una variedad de valores para diferentes tipos de datos que son especialmente útiles para realizar pruebas de borde y escenarios de casos límite en API que aceptan diversos tipos de datos.
+
+No hay parámetros de configuración directos para esta clase, ya que utiliza un diccionario predefinido para obtener los valores de fuzzing para cada tipo de dato.
+
+
+###BodyGenerator 
+
+El BodyGenerator es un generador de utilidades diseñado para proporcionar datos de cuerpos de solicitud utilizados en pruebas de API con escenarios de estado. Genera nodos JsonNode que representan cuerpos de solicitud válidos para operaciones API específicas.
+
+#### Optional parameters
+
+* **operationMethod**: The method of the API operation for which the request body will be generated.
+* **operationPath**: The path of the API operation for which the request body will be generated.
+* **openApiOperation**: The API operation description, which provides the necessary information for generating the request body.
+* **defaultValue**: The default value in JSON format for the request body. If a valid request body cannot be generated, this default value will be used.
+* **mutate**: A flag that allows enabling or disabling schema mutation of the request body during data generation. If mutation is enabled, schema changes will be applied to generate additional and diverse test data.
+* **dataDirPath**: The directory path where generated state data will be stored for later use in tests.
+* **spec**: The OpenAPI specification that contains the definition of the API operation for which the request body will be generated.
+
+#### Example
+
+
+````yaml
+...
+
+      testParameters:
+        - name: body
+          in: body
+          weight: null
+          generators:
+          - valid: true
+            type: BodyGenerator
+            genParameters:
+              - name: defaultValue
+                values:
+                  - "{\"id\":\"c1\",\"userName\":\"josedelpino\",\"text\":\"I love Spotify\"\
+                    ,\"date\":\"2013-04-16T20:44:53.950\",\"type\":\"Review\"}"
+                objectValues: null
+
+...
+````
+
+***
 
 ### SemanticGenerator (ARTE)
 RESTest supports the automatic generation of realistic input values for the parameters of an API by using **ARTE** (Automated generation of Realistic Test inputs), an approach that generates these realistic values by applying Natural Language Processing (NLP), search-based and knowledge extraction techniques.

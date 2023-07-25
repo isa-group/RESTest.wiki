@@ -537,11 +537,16 @@ The RandomBooleanGenerator is a tool that generates random boolean values, repre
 ***
 
 ### RandomObject
-From a given list of JSON objects, this generator provides one of those randomly.
+
+The RandomObject is a powerful tool that allows you to obtain a random JSON object from a given list of JSON objects. It provides the flexibility to select a JSON object randomly, making it ideal for scenarios where you need to choose a random JSON representation from a predefined set.
+
 #### Required parameters
-You must not provide both **values** and **files** parameters. If you provide both, the generator will only take into account the last one you supply.
+
+You must provide either **values** or **files**, but not both. If you provide both parameters, the generator will only consider the last one you supply.
+
 * **values**: the list of JSON objects that will be iterated. You must specify the objects in the `objectValues` parameter in YAML format - [see the example](#example-1---list-of-values) -.
 * **files**: a list of paths to the JSON files that will be iterated.
+
 #### Example 1 - List of values
 ````yaml
 ...

@@ -11,7 +11,7 @@
       1. [Using JSON files: GitHub authorization - OAuth Bearer](#using-json-files-github-authorization---oauth-bearer) -->
 1. [Parameter weights](#parameter-weights)
 1. [Test data generators](#test-data-generators)
-   1. [InputValueIterator ](#inputvalueiterator )
+   1. [InputValue](#inputvalue)
    1. [RandomInputValue](#randominputvalue)
    1. [RandomEnglishWord](#randomenglishword)
    1. [RandomNumber](#randomnumber)
@@ -25,6 +25,10 @@
    1. [RandomBoundaryString](#randomboundarystring)
    1. [BoundaryNumber](#boundarynumber)
    1. [RandomBoundaryNumber](#randomboundarynumber)
+   1. [FuzzingDictionary](#fuzzingdictionary)
+   1. [BodyGenerator](#bodygenerator)
+   1. [ParameterGenerator](#parametergenerator)
+   1. [DataMatching ](#datamatching)
    1. [SemanticGenerator (ARTE)](#semanticgenerator-arte)
 
 ## Test configuration files

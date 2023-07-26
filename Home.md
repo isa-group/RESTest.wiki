@@ -1,4 +1,4 @@
-<img src="https://personales.us.es/sergiosegura/wp-content/uploads/2021/01/RESTLogo_Black.png" alt="Logo RESTest" width="500" height="200">
+<img src="https://personales.us.es/sergiosegura/wp-content/uploads/2021/01/RESTLogo_Black.png" alt="Logo RESTest" width="500" height="250">
 
 Here you can find the full documentation of RESTest, divided into the [User manual](https://github.com/isa-group/RESTest/wiki/User-manual) and the [Developer's guide](https://github.com/isa-group/RESTest/wiki/Developer's-guide). However, we suggest you take a look first at the [Quickstart guide](https://github.com/isa-group/RESTest/tree/develop#quickstart-guide) from the README.
 
@@ -38,6 +38,10 @@ Here you can find the full documentation of RESTest, divided into the [User manu
             1. [RandomBoundaryString](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#randomboundarystring)
             1. [BoundaryNumber](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#boundarynumber)
             1. [RandomBoundaryNumber](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#randomboundarynumber)
+            1. [FuzzingDictionary](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#fuzzingdictionary)
+            1. [BodyGenerator](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#bodygenerator)
+            1. [ParameterGenerator](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#parametergenerator)
+            1. [DataMatching ](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#datamatching)
             1. [SemanticGenerator (ARTE)](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#semanticgenerator-arte)
     1. [RESTest configuration files](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files)
         1. [Properties files: configuring RESTest execution](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files#properties-files-configuring-restest-execution)

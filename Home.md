@@ -43,6 +43,7 @@ Here you can find the full documentation of RESTest, divided into the [User manu
             1. [ParameterGenerator](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#parametergenerator)
             1. [DataMatching ](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#datamatching)
             1. [SemanticGenerator (ARTE)](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#semanticgenerator-arte)
+    1. [Allure Reports](https://github.com/isa-group/RESTest/wiki/Allure-Reports) 
     1. [RESTest configuration files](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files)
         1. [Properties files: configuring RESTest execution](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files#properties-files-configuring-restest-execution)
         1. [Parameters](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files#parameters)

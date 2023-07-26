@@ -993,20 +993,25 @@ Where http://dbpedia.org/property/title, http://dbpedia.org/ontology/numberOfPag
 |     The Martian                                           |     369      |     978-0-8041-3902-1    |
 
 #### Configuration parameters
+
 The generation of initial values with ARTE receives the following configuration parameters:
-* **propertiesFilePath**: Of type ``string``. Route of the .properties file containing the paths to the OpenAPI specification and the configuration file in which the user specifies the parameters for which ARTE must generate values.
-* **maxNumberOfCandidatePredicates**: Of type ``integer``. When exploring the knowledge base, ARTE uses multiple keywords extracted from the OpenAPI specification to search for candidate predicates. This parameter establishes the maximum number of candidate predicates to extract per keyword. **Default**: 5.
-* **minSupport**: Of type ``integer``. When exploring the target knowledge base, ARTE analyzes several candidate predicates, keeping the first one whose support is equal or greater than the value of this parameter. The support of a predicate is the unique number of RDF triples containing it. **Default**: 20.
-* **threshold**: Of type ``integer``. Minimum number of unique input values per parameter necessary to consider the parameter as satisfied. If during the execution of an automatically generated query, this threshold is not achieved for a subset of parameters, a new query is generated containing exclusively the parameters that have not been satisfied. For instance, if for the previous example of SPARQL query, the threshold is not achieved for the parameters title and pages, a new query is generated containing exclusively these 2 parameters. On the other hand, if the threshold is not achieved for none of the parameters, ARTE will execute a number of queries equal to the number of parameters, each containing all predicates but one, isolating the parameter whose discarding would result in a greater number of results for the remaining ones. This query decomposition process continues until all parameters have been satisfied or until all predicates are executed in isolation. **Default**: 100.
-* **limit**: Of type ``integer``. Maximum number of values to extract per parameter. If its value is null, ARTE will ignore this parameter. **Default**: null.	
-* **szEndpoint**: Of type ``string``. Endpoint of the knowledge base to leverage.  By default, ARTE relies on [DBpedia version 2016-10](http://downloads.dbpedia.org/2016-10/).
+
+* **propertiesFilePath**: (String) The file path of the .properties file that contains the paths to the OpenAPI specification and the configuration file where the user specifies the parameters for which ARTE should generate values.
+
+* **minSupport**: (Integer) During exploration of the target knowledge base, ARTE analyzes several candidate predicates and keeps the first one whose support is equal to or greater than the value of this parameter. The support of a predicate is the number of unique RDF triples containing it. Default: 20.
+
+* ** threshold**: (Integer) The minimum number of unique input values per parameter required to consider the parameter as satisfied. If, during the execution of an automatically generated query, this threshold is not reached for a subset of parameters, ARTE generates a new query containing only the unsatisfied parameters. For example, if the threshold is not reached for the parameters "title" and "pages" in a SPARQL query, ARTE generates a new query with only these two parameters. Conversely, if the threshold is not reached for any parameter, ARTE will execute a number of queries equal to the number of parameters, each containing all predicates except one, isolating the parameter whose exclusion would result in the highest number of results for the remaining ones. This query decomposition process continues until all parameters are satisfied or until all predicates are executed in isolation. Default: 100.
+
+* **limit**: (Integer) The maximum number of values to extract per parameter. If the value is null, ARTE will ignore this parameter. Default: null.
+
+* **szEndpoint**: (String) The endpoint of the knowledge base to leverage. By default, ARTE uses DBpedia version 2016-10.
 
 The default values for these parameters are shown in the Table below
 
 |            Parameter name          	| Default value |
 |:------------------------------------:	|:-----------:	|
-|     maxNumberOfCandidatePredicates|     5       	|
-|     minSupport                       	|     20      	|
+|     maxNumberOfCandidatePredicates    |      5        |
+|     minSupport                       	|      20      	|
 |     threshold                        	|     100     	|
 |     limit                            	|     null    	|
 

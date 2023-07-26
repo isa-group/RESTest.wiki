@@ -998,6 +998,9 @@ The generation of initial values with ARTE receives the following configuration 
 
 * **propertiesFilePath**: (String) The file path of the .properties file that contains the paths to the OpenAPI specification and the configuration file where the user specifies the parameters for which ARTE should generate values.
 
+
+* **maxNumberOfCandidatePredicates**: Of type integer. When exploring the knowledge base, ARTE uses multiple keywords extracted from the OpenAPI specification to search for candidate predicates. This parameter establishes the maximum number of candidate predicates to extract per keyword. Default: 5.
+
 * **minSupport**: (Integer) During exploration of the target knowledge base, ARTE analyzes several candidate predicates and keeps the first one whose support is equal to or greater than the value of this parameter. The support of a predicate is the number of unique RDF triples containing it. Default: 20.
 
 * **threshold**: (Integer) The minimum number of unique input values per parameter required to consider the parameter as satisfied. If, during the execution of an automatically generated query, this threshold is not reached for a subset of parameters, ARTE generates a new query containing only the unsatisfied parameters. For example, if the threshold is not reached for the parameters "title" and "pages" in a SPARQL query, ARTE generates a new query with only these two parameters. Conversely, if the threshold is not reached for any parameter, ARTE will execute a number of queries equal to the number of parameters, each containing all predicates except one, isolating the parameter whose exclusion would result in the highest number of results for the remaining ones. This query decomposition process continues until all parameters are satisfied or until all predicates are executed in isolation. Default: 100.

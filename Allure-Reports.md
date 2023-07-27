@@ -21,8 +21,6 @@ In this section, we will not only obtain a high-level overview of the test execu
 
 1. **Other Relevant Metrics**: In addition to the above, other pertinent statistics, such as the number of skipped tests, average execution time per test, or any custom metrics deemed relevant for the project, will be included in this section.
 
-![Architecture](https://github.com/isa-group/RESTest/blob/master/docs/RESTest_v3.png)
-![Architecture](https://github.com/isa-group/RESTest/blob/master/docs/RESTest_v3.png)
 ![Overview Photo](https://github.com/isa-group/RESTest/blob/master/docs/Allure%20Reports/Overview.png)
 
 This comprehensive report will provide a clear and concise snapshot of the overall test status, enabling us to quickly identify potential issues or areas for improvement. The information presented here will equip us to make informed decisions and take specific actions to enhance the quality and reliability of our software.

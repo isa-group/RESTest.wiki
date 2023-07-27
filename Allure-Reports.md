@@ -110,3 +110,18 @@ Moreover, the "Timeline" section features two filters to enhance usability:
 * **Time Interval Filter**: This filter enables users to set a specific time interval and view only the tests that were executed within that interval. This feature is useful for pinpointing tests conducted during specific periods, which can be helpful for analyzing test performance during critical phases or identifying patterns during certain time frames.
 
 ``Timeline`` section provides a temporal perspective on test execution, making it easier to comprehend the progression of activities and quickly identify any potential patterns or issues that may impact the quality or efficiency of the tests. The inclusion of these filters enhances the user experience, facilitating more focused analysis and aiding in continuous improvement efforts during the testing process.
+
+### Behaviors
+
+The ``Behaviors`` section provides detailed information about the behavior of the tests and how they interact with the application.
+
+This section is particularly relevant to understand how the tests communicate with the application under test and what actions they perform during their execution. Here, specific details about the requests and responses made during the tests are presented, as well as any interaction with the user interface.
+
+Among the information that can be found in this section are:
+
+* **Request Details**: Detailed information about the requests sent from the tests to the application is shown. This may include data such as the type of request (e.g., GET, POST, PUT, DELETE), request headers, parameters, and request body, if applicable.
+
+* **Response Details**: Details of the responses received from the application in response to the test requests are provided. This may include the HTTP status code, response headers, and response content, which helps verify if the application responds correctly to the tests.
+
+
+Having access to this detailed information in the "Behaviors" section allows for a better understanding of how the tests interact with the application and how the software behaves under different test scenarios. This information is valuable for diagnosing issues, verifying compliance with requirements, and ensuring that the application functions correctly in diverse situations.

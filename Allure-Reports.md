@@ -67,10 +67,29 @@ In this section of the Allure report, the tests will be automatically grouped in
 
 ### Suites
 
-In the "Suites" section, the tests are grouped into suites. A suite can represent a collection of related tests that are executed together or focus on a specific functional area of the application. Suites provide a means for organized and structured organization and navigation of the tests.
+In the ``Suites`` section, the tests are grouped into suites. A suite can represent a collection of related tests that are executed together or focus on a specific functional area of the application. Suites provide a means for organized and structured organization and navigation of the tests.
 
 Each suite groups tests that share common characteristics, such as testing a specific feature, module, or user scenario. This allows for better management and easier identification of test sets related to particular functionalities, ensuring a more efficient testing process.
 
-In the "Suites" section of the Allure report, users will be able to access and view detailed information about each suite, including the number of tests included, their execution status, and any associated metrics. This organized presentation enables teams to quickly assess the testing coverage of different areas in the application and identify potential gaps or areas that require additional attention.
+In the ``Suites`` section of the Allure report, users will be able to access and view detailed information about each suite, including the number of tests included, their execution status, and any associated metrics. This organized presentation enables teams to quickly assess the testing coverage of different areas in the application and identify potential gaps or areas that require additional attention.
 
-Overall, the "Suites" section enhances the structure and comprehensibility of the test execution results, facilitating effective collaboration among team members and providing a clear overview of the overall testing process.
+Overall, the ``Suites`` section enhances the structure and comprehensibility of the test execution results, facilitating effective collaboration among team members and providing a clear overview of the overall testing process.
+
+
+### Graphs
+
+In the ``Graphs`` section, visual charts are presented to summarize the test results. It includes graphs depicting the states of the executed tests, severity distribution, test duration, as well as trends for test duration, categories, and retries.
+
+* **Test States Graph**: This graph provides an overview of the distribution of test states, including tests that have passed, failed, or been skipped. It offers a quick visual representation of the overall test execution outcomes.
+
+* **Severity Distribution Graph**: This chart illustrates the distribution of test failures based on their severity levels. It categorizes tests into severity levels, such as critical, high, medium, and low, allowing teams to identify the impact of test failures on the application's functionality.
+
+* **Test Duration Graph**: This graph displays the duration of each test execution. It helps in identifying tests that might be taking a longer time to run, enabling teams to optimize the testing process.
+
+* **Duration Trends Graph**: This graph shows the trends in test duration over time. It provides insights into any changes or fluctuations in test execution times, aiding in identifying potential performance issues or improvements in the testing environment.
+
+* **Categories Trends Graph**: This chart presents trends in test categories over time. It helps teams understand the distribution and stability of test categories throughout different test runs.
+
+* **Retries Trends Graph**: This graph displays the trends in test retries over time. It helps to track the frequency of test retries and understand their impact on overall test stability and reliability.
+
+These visual representations in the ``Graphs`` section allow for a quick and intuitive understanding of the test results, helping teams make data-driven decisions, identify patterns, and improve the testing process based on performance trends and severity distributions. The graphical overview provides valuable insights that contribute to enhancing the quality and effectiveness of the software testing efforts.

@@ -63,6 +63,7 @@ Matched Statuses: skipped
 * **Broken tests**
 Matched Statuses: broken
 
+![Categories Photo](https://github.com/isa-group/RESTest/blob/master/docs/Allure%20Reports/Categories.png)
 
 
 In this section of the Allure report, the tests will be automatically grouped into corresponding categories based on the error messages generated during the test execution and their statuses (failed, skipped, or broken). This will provide a clear and structured perspective of how different types of tests are distributed and their outcomes, enabling teams to quickly identify problematic areas and opportunities for improvement in the software under test.

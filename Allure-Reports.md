@@ -125,3 +125,16 @@ Among the information that can be found in this section are:
 
 
 Having access to this detailed information in the "Behaviors" section allows for a better understanding of how the tests interact with the application and how the software behaves under different test scenarios. This information is valuable for diagnosing issues, verifying compliance with requirements, and ensuring that the application functions correctly in diverse situations.
+
+
+### Packages
+
+In the ``Packages`` section, tests are organized into packages or modules. These packages can represent specific components of the application or functional areas. This section helps to understand how tests are grouped and organized in relation to the application's structure.
+
+The main purpose of this section is to provide a hierarchical view of the test organization. Tests are grouped into logical units or packages based on their functionality or relevance. For example, tests related to a particular module or feature may be grouped together within a package, making it easier to navigate and manage related tests.
+
+This hierarchical organization helps teams quickly identify and access tests related to specific components of the application. It also facilitates test maintenance and ensures a more structured and organized testing process.
+
+Furthermore, the "Packages" section allows users to access specific information about each package. This may include details about the number of tests within a package, the overall status of the tests within the package, and any additional metrics or data associated with that group of tests.
+
+By organizing tests into packages, teams can better understand the distribution of tests across different parts of the application. This information is valuable for ensuring comprehensive test coverage and identifying any potential gaps in testing for specific components or functional areas.

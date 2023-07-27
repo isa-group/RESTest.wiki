@@ -76,6 +76,9 @@ Each suite groups tests that share common characteristics, such as testing a spe
 
 In the ``Suites`` section of the Allure report, users will be able to access and view detailed information about each suite, including the number of tests included, their execution status, and any associated metrics. This organized presentation enables teams to quickly assess the testing coverage of different areas in the application and identify potential gaps or areas that require additional attention.
 
+![Overview Photo](https://github.com/isa-group/RESTest/blob/master/docs/Allure%20Reports/Suites.png)
+
+
 Overall, the ``Suites`` section enhances the structure and comprehensibility of the test execution results, facilitating effective collaboration among team members and providing a clear overview of the overall testing process.
 
 
@@ -95,6 +98,9 @@ In the ``Graphs`` section, visual charts are presented to summarize the test res
 
 * **Retries Trends Graph**: This graph displays the trends in test retries over time. It helps to track the frequency of test retries and understand their impact on overall test stability and reliability.
 
+![Overview Photo](https://github.com/isa-group/RESTest/blob/master/docs/Allure%20Reports/Graphs.png)
+
+
 These visual representations in the ``Graphs`` section allow for a quick and intuitive understanding of the test results, helping teams make data-driven decisions, identify patterns, and improve the testing process based on performance trends and severity distributions. The graphical overview provides valuable insights that contribute to enhancing the quality and effectiveness of the software testing efforts.
 
 
@@ -112,6 +118,9 @@ Moreover, the "Timeline" section features two filters to enhance usability:
 
 * **Time Interval Filter**: This filter enables users to set a specific time interval and view only the tests that were executed within that interval. This feature is useful for pinpointing tests conducted during specific periods, which can be helpful for analyzing test performance during critical phases or identifying patterns during certain time frames.
 
+![Overview Photo](https://github.com/isa-group/RESTest/blob/master/docs/Allure%20Reports/Timeline.png)
+
+
 ``Timeline`` section provides a temporal perspective on test execution, making it easier to comprehend the progression of activities and quickly identify any potential patterns or issues that may impact the quality or efficiency of the tests. The inclusion of these filters enhances the user experience, facilitating more focused analysis and aiding in continuous improvement efforts during the testing process.
 
 ### Behaviors
@@ -126,6 +135,8 @@ Among the information that can be found in this section are:
 
 * **Response Details**: Details of the responses received from the application in response to the test requests are provided. This may include the HTTP status code, response headers, and response content, which helps verify if the application responds correctly to the tests.
 
+![Overview Photo](https://github.com/isa-group/RESTest/blob/master/docs/Allure%20Reports/Behaviors.png)
+
 
 Having access to this detailed information in the "Behaviors" section allows for a better understanding of how the tests interact with the application and how the software behaves under different test scenarios. This information is valuable for diagnosing issues, verifying compliance with requirements, and ensuring that the application functions correctly in diverse situations.
 
@@ -139,5 +150,8 @@ The main purpose of this section is to provide a hierarchical view of the test o
 This hierarchical organization helps teams quickly identify and access tests related to specific components of the application. It also facilitates test maintenance and ensures a more structured and organized testing process.
 
 Furthermore, the "Packages" section allows users to access specific information about each package. This may include details about the number of tests within a package, the overall status of the tests within the package, and any additional metrics or data associated with that group of tests.
+
+![Overview Photo](https://github.com/isa-group/RESTest/blob/master/docs/Allure%20Reports/Packages.png)
+
 
 By organizing tests into packages, teams can better understand the distribution of tests across different parts of the application. This information is valuable for ensuring comprehensive test coverage and identifying any potential gaps in testing for specific components or functional areas.

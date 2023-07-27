@@ -4,18 +4,21 @@ A continuación, exploraremos en detalle cada uno de los apartados que ofrece el
 
 ### Overview
 
-En this section, we will get a high-level overview of the test execution, providing us with a quick and concise understanding of the current status of the project. Here, we will find valuable information, including:
 
-1. **Total number of tests**: We will know the total number of tests performed during the execution, which gives us an idea of the test coverage in the project.
+In this section, we will not only obtain a high-level overview of the test execution but also include additional aspects that provide a more comprehensive understanding of the current testing status. The following information will be presented:
 
-1. **Execution time**: The total time taken to execute all the tests will be displayed, allowing us to evaluate the efficiency and duration of the test execution.
+1. **Test Environment Details**: This will include the name of the API being tested, the selected test generator, and the paths to the configuration files and OpenAPI Specification (OAS) used for testing. Understanding the test environment is crucial for replicating and troubleshooting issues.
 
-1. **Percentage of successful tests**: We will see the percentage of tests that were successfully completed without encountering errors or failures, which is a key indicator of software stability.
+1. **Number of Tests per Operation**: We will see the distribution of tests across different API operations, helping us identify which endpoints have received more testing focus and which might need additional attention.
 
-1. **Percentage of failed tests**: The percentage of tests that encountered errors or failures during execution will also be shown, helping us identify problematic areas that need attention.
+1. **Test Categories and Suites**: There will be a brief glimpse of test categorization and suites. This will act as a teaser, providing an indication of the various aspects that will be explored in greater detail in other sections.
 
-1. **Percentage of tests in progress**: The percentage of tests currently in progress will be displayed, which can be useful for tracking real-time test progress.
+1. **Execution Time**: The total time taken to execute all the tests will be displayed, allowing us to evaluate the efficiency and duration of the test execution.
 
-1. **Other key statistics**: In addition to the above, we may find other relevant metrics in this section, such as the number of skipped tests, average execution time per test, among other relevant data.
+1. **Percentage of Successful Tests**: We will see the percentage of tests that were successfully completed without encountering errors or failures, which is a key indicator of software stability.
 
-This section provides a clear and concise snapshot of the overall test status, allowing us to quickly identify any potential issues or areas for improvement. With this information at our fingertips, we will be well-equipped to make informed decisions and take specific actions to enhance the quality and reliability of our software.
+1. **Percentage of Failed Tests**: The percentage of tests that encountered errors or failures during execution will also be shown, helping us identify problematic areas that need attention.
+
+1. **Other Relevant Metrics**: In addition to the above, other pertinent statistics, such as the number of skipped tests, average execution time per test, or any custom metrics deemed relevant for the project, will be included in this section.
+
+This comprehensive report will provide a clear and concise snapshot of the overall test status, enabling us to quickly identify potential issues or areas for improvement. The information presented here will equip us to make informed decisions and take specific actions to enhance the quality and reliability of our software.

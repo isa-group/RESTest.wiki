@@ -93,3 +93,20 @@ In the ``Graphs`` section, visual charts are presented to summarize the test res
 * **Retries Trends Graph**: This graph displays the trends in test retries over time. It helps to track the frequency of test retries and understand their impact on overall test stability and reliability.
 
 These visual representations in the ``Graphs`` section allow for a quick and intuitive understanding of the test results, helping teams make data-driven decisions, identify patterns, and improve the testing process based on performance trends and severity distributions. The graphical overview provides valuable insights that contribute to enhancing the quality and effectiveness of the software testing efforts.
+
+
+### Timeline
+
+In the ``Timelin`` section, a visual representation of the sequence of events and activities during test execution is displayed. This timeline helps to understand how the tests unfolded over time and aids in identifying any patterns or performance issues.
+
+The timeline showcases each test as a milestone along the timeline, with the horizontal axis representing the chronological progression of the tests from the beginning to the end of the testing process. Each milestone or point on the timeline is labeled with the test name and its execution status, making it easy to identify successful, failed, skipped, and other test categories.
+
+This temporal visualization is particularly valuable for identifying patterns or performance issues in the tests. For example, if there are clusters of tests that take significantly longer than usual, this may indicate areas that require optimization or potential bottlenecks in the testing process.
+
+Moreover, the "Timeline" section features two filters to enhance usability:
+
+* **Execution Time Filter**: This filter allows users to sort and filter the tests based on their execution time. Users can choose to view tests in ascending or descending order of execution time, helping them identify both fast and slow-performing tests.
+
+* **Time Interval Filter**: This filter enables users to set a specific time interval and view only the tests that were executed within that interval. This feature is useful for pinpointing tests conducted during specific periods, which can be helpful for analyzing test performance during critical phases or identifying patterns during certain time frames.
+
+``Timeline`` section provides a temporal perspective on test execution, making it easier to comprehend the progression of activities and quickly identify any potential patterns or issues that may impact the quality or efficiency of the tests. The inclusion of these filters enhances the user experience, facilitating more focused analysis and aiding in continuous improvement efforts during the testing process.

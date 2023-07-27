@@ -22,3 +22,43 @@ In this section, we will not only obtain a high-level overview of the test execu
 1. **Other Relevant Metrics**: In addition to the above, other pertinent statistics, such as the number of skipped tests, average execution time per test, or any custom metrics deemed relevant for the project, will be included in this section.
 
 This comprehensive report will provide a clear and concise snapshot of the overall test status, enabling us to quickly identify potential issues or areas for improvement. The information presented here will equip us to make informed decisions and take specific actions to enhance the quality and reliability of our software.
+
+### Categories
+
+In this section, the tests are organized into specific categories that help us better understand the test results. Each category is identified by a name and defined by a set of criteria corresponding to test error messages or statuses.
+
+* **SEVERITY 3: Status 5XX with valid request**
+Message Regex: Status code 5XX with valid request.
+Matched Statuses: failed
+
+* **SEVERITY 2: Status 5XX with invalid request**
+Message Regex: Status code 5XX with invalid request.*
+Matched Statuses: failed
+
+* **SEVERITY 2: Status 5XX**
+Message Regex: Status code 5XX.
+Matched Statuses: failed
+
+* **WARNING: Status 400 with (possibly) valid request**
+Message Regex: This test case's input was _possibly _correct.*
+Matched Statuses: failed
+
+* **SEVERITY 1: Status 2XX with invalid request (inter-parameter dependency violated)**
+Message Regex: This faulty test case was expecting a 4XX status code.inter_parameter_dependency.
+Matched Statuses: failed
+
+* **SEVERITY 1: Status 2XX with invalid request (invalid parameter)**
+Message Regex: This faulty test case was expecting a 4XX status code.(individual_parameter_constraint|invalid_request_body).
+Matched Statuses: failed
+
+* **SEVERITY 1: Disconformity with OAS**
+Message Regex: OAS disconformity.*
+Matched Statuses: failed
+
+* **Ignored tests**
+Matched Statuses: skipped
+
+* **Broken tests**
+Matched Statuses: broken
+
+In this section of the Allure report, the tests will be automatically grouped into corresponding categories based on the error messages generated during the test execution and their statuses (failed, skipped, or broken). This will provide a clear and structured perspective of how different types of tests are distributed and their outcomes, enabling teams to quickly identify problematic areas and opportunities for improvement in the software under test.

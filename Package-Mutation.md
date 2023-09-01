@@ -32,32 +32,32 @@ Represents a mutation pipeline that applies the DropRule, SelectRule, and TypeRu
 
 This package contains classes that implement individual mutation rules used in the RESTest Mutation Package.
 
-    1. ### DropRule: 
+#### DropRule: 
 Implements a mutation rule that removes a random property from an object schema in the specification.
 
-    1. ### DuplicateRule: 
+#### DuplicateRule: 
 Implements a mutation rule that duplicates a random property from an object schema in the specification.
 
-    1. ### PathRule: 
+#### PathRule: 
 An abstract class that provides the base structure for other mutation rules. It contains methods for applying mutations to schema paths.
 
-    1. ### SelectRule: 
+#### SelectRule: 
 Implements a mutation rule that selects a random property in an object schema and removes all other properties.
 
-    1. ### SingleRule:
+#### SingleRule:
  An abstract class that extends PathRule and provides methods for applying mutations to a single node in a schema.
 
-    1. ### TypeRule: 
+#### TypeRule: 
 Implements a mutation rule that changes the data type of a schema, such as changing an integer to a string.
 
 ### Package Operators: 
 This package contains classes that implement specific mutation operators to apply mutations to valid test cases.
 
-    1. ### InvalidParameterValue: Implements a mutation operator that changes the value of a parameter in a valid test case to an invalid value.
+#### InvalidParameterValue: Implements a mutation operator that changes the value of a parameter in a valid test case to an invalid value.
 
-    1. ### RemoveRequiredParameter: Implements a mutation operator that removes a required parameter from a valid test case, making it an invalid test case.
+#### RemoveRequiredParameter: Implements a mutation operator that removes a required parameter from a valid test case, making it an invalid test case.
 
-    1. ### Package Invalidvalue: This package contains auxiliary classes used by the InvalidParameterValue operator to generate invalid values for parameters.
+#### Package Invalidvalue: This package contains auxiliary classes used by the InvalidParameterValue operator to generate invalid values for parameters.
 
 
 Each class and package plays a significant role in the RESTest mutation process, enabling mutations in OpenAPI specifications and test cases, thus enhancing the robustness and reliability of software tests based on OpenAPI.

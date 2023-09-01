@@ -99,7 +99,16 @@ The DuplicateRule class is another key element of the RESTest Mutation Package. 
 * **applyNodeFuzzingRule(Schema<?> schema, OpenAPI spec):** This method implements the mutation rule by duplicating a randomly selected property from the input schema. It also generates a new schema for the duplicated property and adds it to the schema with a "-duplicated" suffix.
 
 ### PathRule
-An abstract class that provides the base structure for other mutation rules. It contains methods for applying mutations to schema paths.
+
+**Overview**
+
+The PathRule class is a foundational element within the RESTest Mutation Package. It serves as an abstract class providing the basic structure for other mutation rules in the package. This class defines how mutation operations are applied to an OpenAPI schema. It handles scenarios involving both object and array data types within the schema.
+
+**Methods**
+
+* **apply(Schema<?> schema, OpenAPI spec):** This method applies mutation operations to the input schema based on its type (object or array). It also handles nested object schemas by recursively applying the mutation operations. The specific mutation logic for altering the schema is implemented in subclasses.
+
+* **applyNodeFuzzingRule(Schema<?> schema, String objectChild):** This abstract method, which is implemented in subclasses, defines the core mutation operation for changing the schema.
 
 ### SelectRule
 
@@ -114,7 +123,14 @@ The SelectRule class is a versatile mutation rule in the RESTest Mutation Packag
 * **applyNodeFuzzingRule(Schema<?> schema, String objectChild):** This method applies the mutation rule by selectively retaining a single property in the schema while removing all other properties. It ensures that at least one property remains in the schema after the operation.
 
 ### SingleRule
- An abstract class that extends PathRule and provides methods for applying mutations to a single node in a schema.
+
+**Overview**
+
+The SingleRule class is an abstract class within the RESTest Mutation Package. It serves as a base class for mutation rules that focus on altering individual properties or aspects of an OpenAPI schema. Subclasses of this rule implement specific mutation operations for different aspects of the schema.
+
+**Methods**
+
+* **apply(Schema<?> schema, boolean internalNode, OpenAPI spec):** This method applies mutation operations to the input schema, considering whether it is an internal node or not. If the schema is of type "array," it applies the operation to its items. If the schema contains properties, it processes them based on whether they are nested or not. Subclasses implement the core mutation logic for altering the schema.
 
 ### TypeRule
 

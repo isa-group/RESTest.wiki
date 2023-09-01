@@ -73,9 +73,9 @@ The **DropSelectTypePipeline** provides a powerful tool for systematically alter
 
 Within this package, you will find classes dedicated to implementing individual mutation rules utilized within the RESTest Mutation Package.
 
-#### DropRule
+### DropRule
 
-1. **Overview**
+**Overview**
 
 The DropRule class is a fundamental component of the RESTest Mutation Package. Its purpose is to remove a randomly selected property from an object schema within an OpenAPI specification. This mutation rule contributes to the systematic mutation of specifications, enabling comprehensive evaluations of their robustness.
 
@@ -86,19 +86,28 @@ The DropRule class is a fundamental component of the RESTest Mutation Package. I
 * **applyNodeFuzzingRule(Schema<?> schema, String objectChild):** This method applies the mutation rule by removing a randomly selected property from the input schema. It ensures that at least one property remains in the schema after the operation.
 
 
-#### DuplicateRule
-Implements a mutation rule that duplicates a random property from an object schema in the specification.
+### DuplicateRule
 
-#### PathRule
+**Overview**
+
+The DuplicateRule class is another key element of the RESTest Mutation Package. Its primary function is to duplicate a randomly selected property within an object schema in an OpenAPI specification. This mutation rule supports the generation of diverse specification scenarios for robustness evaluation.
+
+**Methods**
+
+* **getInstance():** This class follows the Singleton pattern to ensure a single instance.
+
+* **applyNodeFuzzingRule(Schema<?> schema, OpenAPI spec):** This method implements the mutation rule by duplicating a randomly selected property from the input schema. It also generates a new schema for the duplicated property and adds it to the schema with a "-duplicated" suffix.
+
+### PathRule
 An abstract class that provides the base structure for other mutation rules. It contains methods for applying mutations to schema paths.
 
-#### SelectRule
+### SelectRule
 Implements a mutation rule that selects a random property in an object schema and removes all other properties.
 
-#### SingleRule
+### SingleRule
  An abstract class that extends PathRule and provides methods for applying mutations to a single node in a schema.
 
-#### TypeRule
+### TypeRule
 Implements a mutation rule that changes the data type of a schema, such as changing an integer to a string.
 
 ### Package Operators: 

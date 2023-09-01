@@ -44,7 +44,21 @@ The **mutate** method is capable of applying different types of mutations to a v
 
 ### SchemaMutation
 
-This class implements the logic for applying mutations to a specific schema in the OpenAPI specification.
+La clase SchemaMutation en RESTest es una parte fundamental de la suite de herramientas de mutación de RESTest. Su propósito principal es facilitar la aplicación controlada de mutaciones en especificaciones válidas OpenAPI, lo que permite evaluar la resistencia de las especificaciones y descubrir posibles defectos o vulnerabilidades.
+
+#### Mutate Method
+
+* El método mutate toma como entrada un esquema válido y una especificación OpenAPI relacionada (específicamente, un objeto OpenAPI).
+
+* Su objetivo principal es transformar el esquema válido en un esquema defectuoso aplicando una serie de operadores de mutación predefinidos. Los operadores disponibles incluyen:
+
+    1. DUPLICATE: Duplica una propiedad aleatoria en el esquema, lo que puede llevar a un esquema con propiedades redundantes.
+
+    1. DROP_SELECT_TYPE: Aplica un flujo específico de mutación que incluye las reglas DropRule, SelectRule y TypeRule en el esquema de especificación OpenAPI.
+
+* El método aplica estos operadores en un orden aleatorio para garantizar una evaluación imparcial de la calidad del esquema.
+
+* Si se aplica con éxito un operador de mutación, el método devuelve un mensaje que indica cuál operador se aplicó. Si no se aplica ninguna mutación, devuelve una cadena vacía.
 
 ### Package Pipelines: 
 

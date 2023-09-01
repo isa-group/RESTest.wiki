@@ -23,9 +23,9 @@ The **TestCaseMutation** class in RESTest is a critical component of the mutatio
 
 * Its primary objective is to transform the valid test case into a defective or invalid test case by applying a series of predefined mutation operators. The available operators include:
 
-    1. INVALID_VALUE: Changes the value of a parameter in the valid test case to a value that does not comply with the parameter's constraints.
+    1. **INVALID_VALUE:** Changes the value of a parameter in the valid test case to a value that does not comply with the parameter's constraints.
 
-    1. REMOVE_REQUIRED_PARAMETER: Removes a required parameter from the valid test case, turning it into an incomplete test case.
+    1. **REMOVE_REQUIRED_PARAMETER:** Removes a required parameter from the valid test case, turning it into an incomplete test case.
 
 * The method applies these operators in a random order to ensure an unbiased evaluation of test case quality.
 
@@ -35,11 +35,11 @@ The **TestCaseMutation** class in RESTest is a critical component of the mutatio
 
 The **mutate** method is capable of applying different types of mutations to a valid test case, including:
 
-1. Remove Required Parameter: This mutation involves removing a parameter that is necessary for the test case to be valid, making it a defective test case.
+1. **Remove Required Parameter:** This mutation involves removing a parameter that is necessary for the test case to be valid, making it a defective test case.
 
-1. Change Parameter Value Type: This mutation consists of changing the data type of a parameter's value, such as using a string instead of an integer. This can lead the test case to an invalid state.
+1. **Change Parameter Value Type:** This mutation consists of changing the data type of a parameter's value, such as using a string instead of an integer. This can lead the test case to an invalid state.
 
-1. Violation of Parameter Constraints: This mutation involves introducing values that violate the specified constraints for a parameter, such as using an integer value greater than the maximum allowed value.
+1. **Violation of Parameter Constraints:** This mutation involves introducing values that violate the specified constraints for a parameter, such as using an integer value greater than the maximum allowed value.
 
 
 ### SchemaMutation
@@ -52,9 +52,9 @@ The SchemaMutation class in RESTest is a fundamental component of the RESTest mu
 
 * Its main objective is to transform the valid schema into a faulty schema by applying a series of predefined mutation operators. The available operators include:
 
-    1. DUPLICATE: Duplicates a random property in the schema, potentially leading to a schema with redundant properties.
+    1. **DUPLICATE:** Duplicates a random property in the schema, potentially leading to a schema with redundant properties.
 
-    1. DROP_SELECT_TYPE: Applies a specific mutation flow that includes the DropRule, SelectRule, and TypeRule on the OpenAPI specification schema.
+    1. **DROP_SELECT_TYPE:** Applies a specific mutation flow that includes the DropRule, SelectRule, and TypeRule on the OpenAPI specification schema.
 
 * The method applies these operators in a random order to ensure an unbiased assessment of schema quality.
 
@@ -71,11 +71,19 @@ The **DropSelectTypePipeline** provides a powerful tool for systematically alter
 
 ### Package Rules
 
-This package contains classes that implement individual mutation rules used in the RESTest Mutation Package.
+Within this package, you will find classes dedicated to implementing individual mutation rules utilized within the RESTest Mutation Package.
 
 #### DropRule
-Implements a mutation rule that removes a random property from an object schema in the specification.
 
+**Overview**
+
+The DropRule class is a fundamental component of the RESTest Mutation Package. Its purpose is to remove a randomly selected property from an object schema within an OpenAPI specification. This mutation rule contributes to the systematic mutation of specifications, enabling comprehensive evaluations of their robustness.
+
+**Methods**
+
+* **getInstance():** This method follows the Singleton pattern, ensuring a single instance of the DropRule class. It returns the existing instance or creates a new one if none exists.
+
+* **applyNodeFuzzingRule(Schema<?> schema, String objectChild):** This method applies the mutation rule by removing a randomly selected property from the input schema. It ensures that at least one property remains in the schema after the operation.
 #### DuplicateRule
 Implements a mutation rule that duplicates a random property from an object schema in the specification.
 

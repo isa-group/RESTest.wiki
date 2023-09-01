@@ -13,22 +13,48 @@ In the following sections, detailed information will be provided on how to use t
 
 This package contains the core classes related to mutation in the RESTest package. Here, you will find the main classes that enable mutations in OpenAPI specifications and test cases.
 
-### 1. SchemaMutation
+### TestCaseMutation
+
+The TestCaseMutation class in RESTest is a critical component of the mutation testing technique. Its main purpose is to enable the controlled application of faults or mutations to valid test cases. These mutations are essential to assess the effectiveness of existing test cases and discover possible areas for improvement.
+
+mutate Method:
+
+The mutate method takes as input a valid test case and an OpenAPI-related operation (specifically an Operation object).
+
+Its primary objective is to transform the valid test case into a defective or invalid test case by applying a series of predefined mutation operators. The available operators include:
+
+INVALID_VALUE: Changes the value of a parameter in the valid test case to a value that does not comply with the parameter's constraints.
+
+REMOVE_REQUIRED_PARAMETER: Removes a required parameter from the valid test case, turning it into an incomplete test case.
+
+The method applies these operators in a random order to ensure an unbiased evaluation of test case quality.
+
+If a mutation operator is successfully applied, the method returns a message indicating which operator was applied. If no mutation is applied, it returns an empty string.
+
+Available Mutation Operators:
+
+The mutate method is capable of applying different types of mutations to a valid test case, including:
+
+Remove Required Parameter: This mutation involves removing a parameter that is necessary for the test case to be valid, making it a defective test case.
+
+Change Parameter Value Type: This mutation consists of changing the data type of a parameter's value, such as using a string instead of an integer. This can lead the test case to an invalid state.
+
+Violation of Parameter Constraints: This mutation involves introducing values that violate the specified constraints for a parameter, such as using an integer value greater than the maximum allowed value.
+
+Note: It is essential to note that when applying a mutation, the original test case is modified. To preserve the original test case, it is recommended to clone it before calling this method.
+
+### SchemaMutation
 
 This class implements the logic for applying mutations to a specific schema in the OpenAPI specification.
 
-### 1. TestCaseMutation
-
-This class implements the logic for applying mutations to valid test cases and converting them into defective or invalid test cases.
-
-### 1. Package Pipelines: 
+### Package Pipelines: 
 
 This package contains classes representing mutation pipelines or flows. The classes in this package define specific mutation flows that apply a combination of mutation rules.
 
 #### DropSelectTypePipeline
 Represents a mutation pipeline that applies the DropRule, SelectRule, and TypeRule to an OpenAPI specification schema.
 
-1. ### Package Rules
+### Package Rules
 
 This package contains classes that implement individual mutation rules used in the RESTest Mutation Package.
 
@@ -50,7 +76,7 @@ Implements a mutation rule that selects a random property in an object schema an
 #### TypeRule
 Implements a mutation rule that changes the data type of a schema, such as changing an integer to a string.
 
-1. ### Package Operators: 
+### Package Operators: 
 This package contains classes that implement specific mutation operators to apply mutations to valid test cases.
 
 #### InvalidParameterValue

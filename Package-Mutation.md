@@ -44,30 +44,30 @@ The **mutate** method is capable of applying different types of mutations to a v
 
 ### SchemaMutation
 
-La clase SchemaMutation en RESTest es una parte fundamental de la suite de herramientas de mutación de RESTest. Su propósito principal es facilitar la aplicación controlada de mutaciones en especificaciones válidas OpenAPI, lo que permite evaluar la resistencia de las especificaciones y descubrir posibles defectos o vulnerabilidades.
+The SchemaMutation class in RESTest is a fundamental component of the RESTest mutation toolkit. Its primary purpose is to facilitate the controlled application of mutations to valid OpenAPI specifications, allowing for the assessment of specification robustness and the discovery of potential defects or vulnerabilities.
 
 #### Mutate Method
 
-* El método mutate toma como entrada un esquema válido y una especificación OpenAPI relacionada (específicamente, un objeto OpenAPI).
+* The mutate method takes as input a valid schema and a related OpenAPI specification (specifically, an OpenAPI object).
 
-* Su objetivo principal es transformar el esquema válido en un esquema defectuoso aplicando una serie de operadores de mutación predefinidos. Los operadores disponibles incluyen:
+* Its main objective is to transform the valid schema into a faulty schema by applying a series of predefined mutation operators. The available operators include:
 
-    1. DUPLICATE: Duplica una propiedad aleatoria en el esquema, lo que puede llevar a un esquema con propiedades redundantes.
+    1. DUPLICATE: Duplicates a random property in the schema, potentially leading to a schema with redundant properties.
 
-    1. DROP_SELECT_TYPE: Aplica un flujo específico de mutación que incluye las reglas DropRule, SelectRule y TypeRule en el esquema de especificación OpenAPI.
+    1. DROP_SELECT_TYPE: Applies a specific mutation flow that includes the DropRule, SelectRule, and TypeRule on the OpenAPI specification schema.
 
-* El método aplica estos operadores en un orden aleatorio para garantizar una evaluación imparcial de la calidad del esquema.
+* The method applies these operators in a random order to ensure an unbiased assessment of schema quality.
 
-* Si se aplica con éxito un operador de mutación, el método devuelve un mensaje que indica cuál operador se aplicó. Si no se aplica ninguna mutación, devuelve una cadena vacía.
+* If a mutation operator is successfully applied, the method returns a message indicating which operator was applied. If no mutation is applied, it returns an empty string.
 
 ### Package Pipelines: 
 
-Este paquete se encarga de gestionar los flujos de mutación o "pipelines". Las clases en este paquete definen y ejecutan secuencias específicas de mutación que involucran la aplicación de múltiples reglas de mutación.
+This package is responsible for managing mutation flows or "pipelines." The classes in this package define and execute specific sequences of mutation that involve the application of multiple mutation rules.
 
 #### DropSelectTypePipeline
-El **DropSelectTypePipeline** es un componente destacado de este paquete. Actúa como un flujo de mutación diseñado para aplicar una combinación de reglas de mutación a un esquema de especificación OpenAPI. Estas reglas incluyen la 'DropRule', que elimina ciertas propiedades, la 'SelectRule', que retiene o elimina selectivamente propiedades, y la 'TypeRule', que modifica los tipos de datos dentro del esquema.
+The **DropSelectTypePipeline** is a prominent component of this package. It acts as a mutation flow designed to apply a combination of mutation rules to an OpenAPI specification schema. These rules include the 'DropRule,' which removes certain properties, the 'SelectRule,' which selectively retains or removes properties, and the 'TypeRule,' which modifies data types within the schema.
 
-El **DropSelectTypePipeline** proporciona una herramienta poderosa para alterar sistemáticamente los esquemas de especificación OpenAPI, facilitando evaluaciones exhaustivas de su robustez y adaptabilidad en diversos escenarios.
+The **DropSelectTypePipeline** provides a powerful tool for systematically altering OpenAPI specification schemas, facilitating comprehensive assessments of their robustness and adaptability in various scenarios.
 
 ### Package Rules
 

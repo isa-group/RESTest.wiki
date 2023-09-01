@@ -45,7 +45,6 @@ Here you can find the full documentation of RESTest, divided into the [User manu
             1. [SemanticGenerator (ARTE)](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#semanticgenerator-arte)
     1. [Allure Reports](https://github.com/isa-group/RESTest/wiki/Allure-Reports) 
         1. [SemanticGenerator (ARTE)](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#semanticgenerator-arte)
-    1. [Overview](https://github.com/isa-group/RESTest/wiki/Allure-Reports#overview)
         1. [Properties files: configuring RESTest execution](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files#properties-files-configuring-restest-execution)
         1. [Parameters](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files#parameters)
         1. [Example: Bikewise API](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files#example-bikewise-api)

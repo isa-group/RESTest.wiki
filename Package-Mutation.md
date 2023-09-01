@@ -13,22 +13,22 @@ In the following sections, detailed information will be provided on how to use t
 
 This package contains the core classes related to mutation in the RESTest package. Here, you will find the main classes that enable mutations in OpenAPI specifications and test cases.
 
-### SchemaMutation
+1. ### SchemaMutation
 
 This class implements the logic for applying mutations to a specific schema in the OpenAPI specification.
 
-### TestCaseMutation
+1. ### TestCaseMutation
 
 This class implements the logic for applying mutations to valid test cases and converting them into defective or invalid test cases.
 
-### Package Pipelines: 
+1. ### Package Pipelines: 
 
 This package contains classes representing mutation pipelines or flows. The classes in this package define specific mutation flows that apply a combination of mutation rules.
 
 #### DropSelectTypePipeline
 Represents a mutation pipeline that applies the DropRule, SelectRule, and TypeRule to an OpenAPI specification schema.
 
-### Package Rules
+1. ### Package Rules
 
 This package contains classes that implement individual mutation rules used in the RESTest Mutation Package.
 
@@ -50,7 +50,7 @@ Implements a mutation rule that selects a random property in an object schema an
 #### TypeRule
 Implements a mutation rule that changes the data type of a schema, such as changing an integer to a string.
 
-### Package Operators: 
+1. ### Package Operators: 
 This package contains classes that implement specific mutation operators to apply mutations to valid test cases.
 
 #### InvalidParameterValue

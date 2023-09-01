@@ -1,4 +1,4 @@
-# Introduction to the RESTest Mutation Package
+##  Introduction to the RESTest Mutation Package
 
 The RESTest Mutation Package is a tool designed to enhance the quality of software testing in applications based on OpenAPI specifications. Its goal is to generate mutations in specifications and test cases, allowing for the assessment of the robustness of existing tests and the discovery of potential defects or vulnerabilities.
 

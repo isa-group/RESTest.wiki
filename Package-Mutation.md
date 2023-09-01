@@ -102,13 +102,31 @@ The DuplicateRule class is another key element of the RESTest Mutation Package. 
 An abstract class that provides the base structure for other mutation rules. It contains methods for applying mutations to schema paths.
 
 ### SelectRule
-Implements a mutation rule that selects a random property in an object schema and removes all other properties.
+
+**Overview**
+
+The SelectRule class is a versatile mutation rule in the RESTest Mutation Package. It selectively retains or removes properties from an object schema within an OpenAPI specification. This rule supports fine-grained mutation, allowing for focused testing of various specification aspects.
+
+**Methods**
+
+* **getInstance():** This class follows the Singleton pattern, ensuring a single instance.
+
+* **applyNodeFuzzingRule(Schema<?> schema, String objectChild):** This method applies the mutation rule by selectively retaining a single property in the schema while removing all other properties. It ensures that at least one property remains in the schema after the operation.
 
 ### SingleRule
  An abstract class that extends PathRule and provides methods for applying mutations to a single node in a schema.
 
 ### TypeRule
-Implements a mutation rule that changes the data type of a schema, such as changing an integer to a string.
+
+**Overview**
+
+The TypeRule class is a comprehensive mutation rule within the RESTest Mutation Package. Its primary function is to change the data type of a schema. This rule allows for the alteration of data types such as converting a string property into an integer property or vice versa.
+
+**Methods**
+
+* **getInstance():** This class follows the Singleton pattern, ensuring a single instance.
+
+* **applyNodeFuzzingRule(Schema<?> schema, OpenAPI spec):** This method implements the mutation rule by changing the data type of the input schema to a randomly selected data type, ensuring diversity in the generated specifications. It also clears the example value, promoting consistency in testing.
 
 ### Package Operators: 
 This package contains classes that implement specific mutation operators to apply mutations to valid test cases.

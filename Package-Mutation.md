@@ -25,7 +25,7 @@ This class implements the logic for applying mutations to valid test cases and c
 
 This package contains classes representing mutation pipelines or flows. The classes in this package define specific mutation flows that apply a combination of mutation rules.
 
-    1. DropSelectTypePipeline
+#### DropSelectTypePipeline
 Represents a mutation pipeline that applies the DropRule, SelectRule, and TypeRule to an OpenAPI specification schema.
 
 ### Package Rules: 

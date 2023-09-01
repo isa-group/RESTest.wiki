@@ -1,6 +1,6 @@
 En this page, we will go into detail on all the data that Allure has generated and presented in interactive reports after executing tests with RESTest. Allure, a powerful reporting tool, provides us with visually appealing and easy-to-understand displays of our test results. We will thoroughly analyze each aspect of the reports, including key metrics, interactive charts, and a complete history of executions, allowing us to gain a deep understanding of the state and quality of our software. With these valuable insights at our disposal, we will be able to quickly identify any issues and make informed decisions to enhance the quality and performance of our project. 
 
-Una vez que el proceso de ejecución de RESTest llega a su finalización, se produce la generación automática del informe Allure, el cual se presenta en un formato HTML interactivo y altamente informativo. Este informe se almacena cuidadosamente en el directorio **target/allure-reports/index.html**.
+Once the RESTest execution process reaches its completion, the Allure report is automatically generated. This report is presented in an interactive and highly informative HTML format. It is meticulously stored in the directory **target/allure-reports/index.html**.
 
 A continuación, exploraremos en detalle cada uno de los apartados que ofrece el informe generado por Allure.
 

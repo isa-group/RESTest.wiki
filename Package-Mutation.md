@@ -33,7 +33,7 @@ The **TestCaseMutation** class in RESTest is a critical component of the mutatio
 
 #### Available Mutation Operators
 
-The **mutate **method is capable of applying different types of mutations to a valid test case, including:
+The **mutate** method is capable of applying different types of mutations to a valid test case, including:
 
 1. Remove Required Parameter: This mutation involves removing a parameter that is necessary for the test case to be valid, making it a defective test case.
 

@@ -25,38 +25,38 @@ This class implements the logic for applying mutations to valid test cases and c
 
 This package contains classes representing mutation pipelines or flows. The classes in this package define specific mutation flows that apply a combination of mutation rules.
 
-    ### DropSelectTypePipeline: Represents a mutation pipeline that applies the DropRule, SelectRule, and TypeRule to an OpenAPI specification schema.
+    1. ### DropSelectTypePipeline: Represents a mutation pipeline that applies the DropRule, SelectRule, and TypeRule to an OpenAPI specification schema.
 
 ### Package Rules: 
 
 This package contains classes that implement individual mutation rules used in the RESTest Mutation Package.
 
-    ### DropRule: 
+    1. ### DropRule: 
 Implements a mutation rule that removes a random property from an object schema in the specification.
 
-    ### DuplicateRule: 
+    1. ### DuplicateRule: 
 Implements a mutation rule that duplicates a random property from an object schema in the specification.
 
-    ### PathRule: 
+    1. ### PathRule: 
 An abstract class that provides the base structure for other mutation rules. It contains methods for applying mutations to schema paths.
 
-    ### SelectRule: 
+    1. ### SelectRule: 
 Implements a mutation rule that selects a random property in an object schema and removes all other properties.
 
-    ### SingleRule:
+    1. ### SingleRule:
  An abstract class that extends PathRule and provides methods for applying mutations to a single node in a schema.
 
-    ### TypeRule: 
+    1. ### TypeRule: 
 Implements a mutation rule that changes the data type of a schema, such as changing an integer to a string.
 
 ### Package Operators: 
 This package contains classes that implement specific mutation operators to apply mutations to valid test cases.
 
-    ### InvalidParameterValue: Implements a mutation operator that changes the value of a parameter in a valid test case to an invalid value.
+    1. ### InvalidParameterValue: Implements a mutation operator that changes the value of a parameter in a valid test case to an invalid value.
 
-    ### RemoveRequiredParameter: Implements a mutation operator that removes a required parameter from a valid test case, making it an invalid test case.
+    1. ### RemoveRequiredParameter: Implements a mutation operator that removes a required parameter from a valid test case, making it an invalid test case.
 
-    ### Package Invalidvalue: This package contains auxiliary classes used by the InvalidParameterValue operator to generate invalid values for parameters.
+    1. ### Package Invalidvalue: This package contains auxiliary classes used by the InvalidParameterValue operator to generate invalid values for parameters.
 
 
 Each class and package plays a significant role in the RESTest mutation process, enabling mutations in OpenAPI specifications and test cases, thus enhancing the robustness and reliability of software tests based on OpenAPI.

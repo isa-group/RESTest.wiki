@@ -65,9 +65,9 @@ La clase SchemaMutation en RESTest es una parte fundamental de la suite de herra
 Este paquete se encarga de gestionar los flujos de mutación o "pipelines". Las clases en este paquete definen y ejecutan secuencias específicas de mutación que involucran la aplicación de múltiples reglas de mutación.
 
 #### DropSelectTypePipeline
-El **DropSelectTypePipeline **es un componente destacado de este paquete. Actúa como un flujo de mutación diseñado para aplicar una combinación de reglas de mutación a un esquema de especificación OpenAPI. Estas reglas incluyen la 'DropRule', que elimina ciertas propiedades, la 'SelectRule', que retiene o elimina selectivamente propiedades, y la 'TypeRule', que modifica los tipos de datos dentro del esquema.
+El **DropSelectTypePipeline** es un componente destacado de este paquete. Actúa como un flujo de mutación diseñado para aplicar una combinación de reglas de mutación a un esquema de especificación OpenAPI. Estas reglas incluyen la 'DropRule', que elimina ciertas propiedades, la 'SelectRule', que retiene o elimina selectivamente propiedades, y la 'TypeRule', que modifica los tipos de datos dentro del esquema.
 
-El **DropSelectTypePipeline **proporciona una herramienta poderosa para alterar sistemáticamente los esquemas de especificación OpenAPI, facilitando evaluaciones exhaustivas de su robustez y adaptabilidad en diversos escenarios.
+El **DropSelectTypePipeline** proporciona una herramienta poderosa para alterar sistemáticamente los esquemas de especificación OpenAPI, facilitando evaluaciones exhaustivas de su robustez y adaptabilidad en diversos escenarios.
 
 ### Package Rules
 

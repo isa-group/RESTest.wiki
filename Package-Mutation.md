@@ -75,7 +75,7 @@ Within this package, you will find classes dedicated to implementing individual 
 
 #### DropRule
 
-**Overview**
+1. **Overview**
 
 The DropRule class is a fundamental component of the RESTest Mutation Package. Its purpose is to remove a randomly selected property from an object schema within an OpenAPI specification. This mutation rule contributes to the systematic mutation of specifications, enabling comprehensive evaluations of their robustness.
 
@@ -84,6 +84,8 @@ The DropRule class is a fundamental component of the RESTest Mutation Package. I
 * **getInstance():** This method follows the Singleton pattern, ensuring a single instance of the DropRule class. It returns the existing instance or creates a new one if none exists.
 
 * **applyNodeFuzzingRule(Schema<?> schema, String objectChild):** This method applies the mutation rule by removing a randomly selected property from the input schema. It ensures that at least one property remains in the schema after the operation.
+
+
 #### DuplicateRule
 Implements a mutation rule that duplicates a random property from an object schema in the specification.
 

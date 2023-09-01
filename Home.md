@@ -43,7 +43,17 @@ Here you can find the full documentation of RESTest, divided into the [User manu
             1. [ParameterGenerator](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#parametergenerator)
             1. [DataMatching ](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#datamatching)
             1. [SemanticGenerator (ARTE)](https://github.com/isa-group/RESTest/wiki/Test-configuration-files#semanticgenerator-arte)
-    1. [Allure Reports](https://github.com/isa-group/RESTest/wiki/Allure-Reports) 
+
+    1. [Allure Reports](https://github.com/isa-group/RESTest/wiki/Allure-Reports)
+
+        1. [Overview](https://github.com/isa-group/RESTest/wiki/Allure-Reports#overview)
+        1. [Categories](https://github.com/isa-group/RESTest/wiki/Allure-Reports#categories)
+        1. [Suites](https://github.com/isa-group/RESTest/wiki/Allure-Reports#suites)
+        1. [Graphs](https://github.com/isa-group/RESTest/wiki/Allure-Reports#graphs)
+        1. [Timeline](https://github.com/isa-group/RESTest/wiki/Allure-Reports#timeline)
+        1. [Behaviors](https://github.com/isa-group/RESTest/wiki/Allure-Reports#behaviors)
+        1. [Packages](https://github.com/isa-group/RESTest/wiki/Allure-Reports#packages)
+
     1. [RESTest configuration files](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files)
         1. [Properties files: configuring RESTest execution](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files#properties-files-configuring-restest-execution)
         1. [Parameters](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files#parameters)

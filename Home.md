@@ -51,7 +51,7 @@ Here you can find the full documentation of RESTest, divided into the [User manu
         1. [Timeline](https://github.com/isa-group/RESTest/wiki/Allure-Reports#timeline)
         1. [Behaviors](https://github.com/isa-group/RESTest/wiki/Allure-Reports#behaviors)
         1. [Packages](https://github.com/isa-group/RESTest/wiki/Allure-Reports#packages)
-    1. [Package Mutation](https://github.com/isa-group/RESTest/wiki/Package Mutation)
+    1. [Package Mutation](https://github.com/isa-group/RESTest/wiki/Package-Mutation)
     1. [RESTest configuration files](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files)
         1. [Properties files: configuring RESTest execution](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files#properties-files-configuring-restest-execution)
         1. [Parameters](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files#parameters)

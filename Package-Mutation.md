@@ -65,6 +65,7 @@ The SchemaMutation class in RESTest is a fundamental component of the RESTest mu
 This package is responsible for managing mutation flows or "pipelines." The classes in this package define and execute specific sequences of mutation that involve the application of multiple mutation rules.
 
 #### DropSelectTypePipeline
+
 The **DropSelectTypePipeline** is a prominent component of this package. It acts as a mutation flow designed to apply a combination of mutation rules to an OpenAPI specification schema. These rules include the 'DropRule,' which removes certain properties, the 'SelectRule,' which selectively retains or removes properties, and the 'TypeRule,' which modifies data types within the schema.
 
 The **DropSelectTypePipeline** provides a powerful tool for systematically altering OpenAPI specification schemas, facilitating comprehensive assessments of their robustness and adaptability in various scenarios.
@@ -81,8 +82,6 @@ The DropRule class is a fundamental component of the RESTest Mutation Package. I
 
 **Methods**
 
-* **getInstance():** This method follows the Singleton pattern, ensuring a single instance of the DropRule class. It returns the existing instance or creates a new one if none exists.
-
 * **applyNodeFuzzingRule(Schema<?> schema, String objectChild):** This method applies the mutation rule by removing a randomly selected property from the input schema. It ensures that at least one property remains in the schema after the operation.
 
 
@@ -93,8 +92,6 @@ The DropRule class is a fundamental component of the RESTest Mutation Package. I
 The DuplicateRule class is another key element of the RESTest Mutation Package. Its primary function is to duplicate a randomly selected property within an object schema in an OpenAPI specification. This mutation rule supports the generation of diverse specification scenarios for robustness evaluation.
 
 **Methods**
-
-* **getInstance():** This class follows the Singleton pattern to ensure a single instance.
 
 * **applyNodeFuzzingRule(Schema<?> schema, OpenAPI spec):** This method implements the mutation rule by duplicating a randomly selected property from the input schema. It also generates a new schema for the duplicated property and adds it to the schema with a "-duplicated" suffix.
 
@@ -118,8 +115,6 @@ The SelectRule class is a versatile mutation rule in the RESTest Mutation Packag
 
 **Methods**
 
-* **getInstance():** This class follows the Singleton pattern, ensuring a single instance.
-
 * **applyNodeFuzzingRule(Schema<?> schema, String objectChild):** This method applies the mutation rule by selectively retaining a single property in the schema while removing all other properties. It ensures that at least one property remains in the schema after the operation.
 
 ### SingleRule
@@ -139,8 +134,6 @@ The SingleRule class is an abstract class within the RESTest Mutation Package. I
 The TypeRule class is a comprehensive mutation rule within the RESTest Mutation Package. Its primary function is to change the data type of a schema. This rule allows for the alteration of data types such as converting a string property into an integer property or vice versa.
 
 **Methods**
-
-* **getInstance():** This class follows the Singleton pattern, ensuring a single instance.
 
 * **applyNodeFuzzingRule(Schema<?> schema, OpenAPI spec):** This method implements the mutation rule by changing the data type of the input schema to a randomly selected data type, ensuring diversity in the generated specifications. It also clears the example value, promoting consistency in testing.
 

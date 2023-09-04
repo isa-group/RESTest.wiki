@@ -149,11 +149,11 @@ The primary functionality of the AbstractMutationOperator is to ensure that all 
 
 The AbstractMutationOperator class defines three abstract methods, each intended for a specific type of mutation:
 
-1. mutate(TestCase tc, Operation specOperation): This method is used when a mutation needs to be applied to a valid test case, and information about the related OpenAPI specification operation is required.
+1. **mutate(TestCase tc, Operation specOperation):** This method is used when a mutation needs to be applied to a valid test case, and information about the related OpenAPI specification operation is required.
 
-1. mutate(TestCase tc): This method is used when you want to apply a mutation to a valid test case but do not require additional information about the specification operation.
+1. **mutate(TestCase tc):** This method is used when you want to apply a mutation to a valid test case but do not require additional information about the specification operation.
 
-1. mutate(TestCase tc, OpenAPIParameter param): This method is used when mutation is applied to a valid test case, and specific information about an OpenAPI parameter is needed.
+1. **mutate(TestCase tc, OpenAPIParameter param):** This method is used when mutation is applied to a valid test case, and specific information about an OpenAPI parameter is needed.
 
 In summary, the AbstractMutationOperator ensures that all concrete mutation operators in the package have a consistent structure and offer methods that cover various mutation application scenarios. This simplifies the development and maintenance of mutation operators within the RESTest framework.
 
@@ -163,9 +163,9 @@ The **RemoveRequiredParameter** class has the primary functionality of applying 
 
 It features a method, **mutate(TestCase tc, Operation specOperation)** , which is responsible for removing a required parameter from a test case. Parameters are essential for a valid request, so this mutation aids in evaluating how the system responds when a critical parameter is missing. To perform the mutation, the following is required:
 
-* tc: The test case to be mutated. It's important to note that if the mutation is applied, the original test case object is not preserved. Therefore, it is recommended to clone the test case before calling this method.
+* **tc:** The test case to be mutated. It's important to note that if the mutation is applied, the original test case object is not preserved. Therefore, it is recommended to clone the test case before calling this method.
 
-* specOperation: The Swagger operation related to the test case. This information is necessary to extract all parameters that can be modified to have an invalid value.
+* **specOperation:** The Swagger operation related to the test case. This information is necessary to extract all parameters that can be modified to have an invalid value.
 
 The method returns a message indicating the required parameter that was removed, such as "Removed required parameter paramName." If the mutation cannot be applied because there are no required parameters that can be removed, it returns an empty string.
 

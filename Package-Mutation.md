@@ -206,11 +206,11 @@ The **StringToInvalid** class has the functionality to mutate a string-type para
 
 * **mutate(TestCase tc, OpenAPIParameter param):** This method allows mutating a test case by assigning an invalid value to a string-type parameter. The parameters are as follows:
 
-    * tc: The test case to mutate. It's important to note that if the mutation is applied, the original tc object will not be preserved, so it is recommended to clone the test case before calling this method.
+    * **tc:** The test case to mutate. It's important to note that if the mutation is applied, the original tc object will not be preserved, so it is recommended to clone the test case before calling this method.
 
-    * param: The string-type parameter to mutate.
+    * **param:** The string-type parameter to mutate.
 
-    * Returns: A description of the applied mutation, or an empty string if no mutation is applied.
+    * **Returns:** A description of the applied mutation, or an empty string if no mutation is applied.
 
 **Constants:**
 

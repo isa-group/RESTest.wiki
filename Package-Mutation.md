@@ -175,25 +175,27 @@ The RemoveRequiredParameter class is crucial for evaluating how a system respond
 
 This package contains specialized classes for generating invalid values for parameters for testing purposes.
 
-NumberToInvalid 
-The NumberToInvalid class has the functionality to mutate a number-type parameter by assigning it a string-type (string), boolean-type (boolean), or violating the maximum or minimum value constraints.
+#### NumberToInvalid 
 
-Methods:
+The **NumberToInvalid** class has the functionality to mutate a number-type parameter by assigning it a string-type (string), boolean-type (boolean), or violating the maximum or minimum value constraints.
 
-mutate(TestCase tc, OpenAPIParameter param): This method allows mutating a test case by assigning an invalid value to a number-type parameter. The parameters are as follows:
+**Methods:**
 
-tc: The test case to mutate. It's important to note that if the mutation is applied, the original tc object will not be preserved, so it is recommended to clone the test case before calling this method.
+* **mutate(TestCase tc, OpenAPIParameter param):** This method allows mutating a test case by assigning an invalid value to a number-type parameter. The parameters are as follows:
 
-param: The number-type parameter to mutate.
+* **tc:** The test case to mutate. It's important to note that if the mutation is applied, the original tc object will not be preserved, so it is recommended to clone the test case before calling this method.
 
-Returns: A description of the applied mutation, or an empty string if no mutation is applied.
+* **param:** The number-type parameter to mutate.
 
-Constants:
+* **Returns:** A description of the applied mutation, or an empty string if no mutation is applied.
 
-VIOLATE_MAX_CONSTRAINT: Constant representing the mutation of violating the maximum constraint of the number parameter.
-VIOLATE_MIN_CONSTRAINT: Constant representing the mutation of violating the minimum constraint of the number parameter.
-REPLACE_WITH_STRING: Constant representing the mutation of replacing the value with a string.
-REPLACE_WITH_BOOL: Constant representing the mutation of replacing the value with a boolean.
+**Constants:**
+
+* **VIOLATE_MAX_CONSTRAINT:** Constant representing the mutation of violating the maximum constraint of the number parameter.
+* **VIOLATE_MIN_CONSTRAINT:** Constant representing the mutation of violating the minimum constraint of the number parameter.
+* **REPLACE_WITH_STRING:** Constant representing the mutation of replacing the value with a string.
+* **REPLACE_WITH_BOOL:** Constant representing the mutation of replacing the value with a boolean.
+
 The NumberToInvalid class is crucial for evaluating how a system responds when a number-type parameter receives invalid values, ensuring comprehensive testing and a robustness assessment of the system.
 
 #### StringToInvalid 
@@ -212,9 +214,9 @@ The **StringToInvalid** class has the functionality to mutate a string-type para
 
 **Constants:**
 
-* VIOLATE_FORMAT_CONSTRAINT: Constant representing the mutation of violating the format constraint of the string parameter.
-* VIOLATE_MAX_LENGTH_CONSTRAINT: Constant representing the mutation of violating the maximum length constraint of the string parameter.
-* VIOLATE_MIN_LENGTH_CONSTRAINT: Constant representing the mutation of violating the minimum length constraint of the string parameter.
+* **VIOLATE_FORMAT_CONSTRAINT:** Constant representing the mutation of violating the format constraint of the string parameter.
+* **VIOLATE_MAX_LENGTH_CONSTRAINT:** Constant representing the mutation of violating the maximum length constraint of the string parameter.
+* **VIOLATE_MIN_LENGTH_CONSTRAINT:** Constant representing the mutation of violating the minimum length constraint of the string parameter.
 
 The StringToInvalid class is essential for evaluating how a system responds when a string-type parameter receives invalid values, ensuring comprehensive testing and a robustness assessment of the system.
 

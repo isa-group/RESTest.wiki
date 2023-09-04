@@ -301,7 +301,7 @@ This class is a core component for mutating parameters during software testing. 
 
     * **param:** The parameter intended for mutation.
 
-    * ** mutations:** An array of strings representing the types of mutations to apply to the parameter.
+    * **mutations:** An array of strings representing the types of mutations to apply to the parameter.
 
     * **Returns:** A description of the applied mutation. Returns an empty string if no mutation is applied.
 

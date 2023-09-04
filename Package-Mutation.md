@@ -175,28 +175,74 @@ The RemoveRequiredParameter class is crucial for evaluating how a system respond
 
 This package contains specialized classes for generating invalid values for parameters for testing purposes.
 
-#### NumberToInvalid
+#### BooleanToInvalid 
 
-The **NumberToInvalid** class has the functionality to mutate a number-type parameter by assigning it a value of string-type (string), boolean-type (boolean), or by violating the maximum or minimum value constraints.
+The **BooleanToInvalid** class has the functionality to mutate a boolean parameter by assigning it an invalid value, which can be a string, an integer, or a double.
 
-Methods:
+**Methods:**
 
-* **mutate(TestCase tc, OpenAPIParameter param):** This method allows mutating a test case by assigning an invalid value to a number-type parameter. The parameters are as follows:
+* **mutate(TestCase tc, OpenAPIParameter param):** This method allows mutating a test case by assigning an invalid value to a boolean parameter. The parameters are as follows:
 
     * **tc:** The test case to mutate. It's important to note that if the mutation is applied, the original tc object will not be preserved, so it is recommended to clone the test case before calling this method.
 
-    * **param:** The number-type parameter to mutate.
+    * **param:** The boolean parameter to mutate.
+
+    * **Returns:** A description of the applied mutation, or an empty string if no mutation is applied.
+
+**Constants:**
+
+* **REPLACE_WITH_INT:** Constant representing the mutation of replacing the value with an integer.
+* **REPLACE_WITH_NUMBER:** Constant representing the mutation of replacing the value with a number.
+* **REPLACE_WITH_STRING:** Constant representing the mutation of replacing the value with a string.
+
+The BooleanToInvalid class is essential for evaluating how a system responds when a boolean parameter receives an invalid value, ensuring comprehensive testing and a robustness assessment of the system.
+
+#### EnumToInvalid 
+
+The **EnumToInvalid** class has the functionality to mutate an enum parameter by assigning it an out-of-range value, which can be a string, a boolean, or an integer.
+
+Methods:
+
+* **mutate(TestCase tc, OpenAPIParameter param):** This method allows mutating a test case by assigning an invalid value to an enum parameter. The parameters are as follows:
+
+    * **tc:** The test case to mutate. It's important to note that if the mutation is applied, the original tc object will not be preserved, so it is recommended to clone the test case before calling this method.
+
+    * **param:** The enum parameter to mutate.
 
     * **Returns:** A description of the applied mutation, or an empty string if no mutation is applied.
 
 Constants:
 
-* **VIOLATE_MAX_CONSTRAINT:** Constant representing the mutation of violating the maximum constraint of the number parameter.
-* **VIOLATE_MIN_CONSTRAINT:** Constant representing the mutation of violating the minimum constraint of the number parameter.
+* **REPLACE_WITH_INT:** Constant representing the mutation of replacing the value with an integer.
+* **REPLACE_WITH_BOOL:** Constant representing the mutation of replacing the value with a boolean.
+* **REPLACE_WITH_STRING:** Constant representing the mutation of replacing the value with a string.
+* **REPLACE_WITH_NUMBER:** Constant representing the mutation of replacing the value with a number.
+
+The EnumToInvalid class is essential for evaluating how a system responds when an enum parameter receives an out-of-range value, ensuring comprehensive testing and a robustness assessment of the system.
+
+#### IntegerToInvalid
+
+The **IntegerToInvalid** class has the functionality to mutate an integer-type parameter by assigning it a value of string-type (string), boolean-type (boolean), double-type (double), or by violating the maximum or minimum value constraints.
+
+Methods:
+
+* **mutate(TestCase tc, OpenAPIParameter param):** This method allows mutating a test case by assigning an invalid value to an integer-type parameter. The parameters are as follows:
+
+    * **tc:** The test case to mutate. It's important to note that if the mutation is applied, the original tc object will not be preserved, so it is recommended to clone the test case before calling this method.
+
+    * **param:** The integer-type parameter to mutate.
+
+    * **Returns:** A description of the applied mutation, or an empty string if no mutation is applied.
+
+Constants:
+
+* **VIOLATE_MAX_CONSTRAINT:** Constant representing the mutation of violating the maximum constraint of the integer parameter.
+* **VIOLATE_MIN_CONSTRAINT:** Constant representing the mutation of violating the minimum constraint of the integer parameter.
+* **REPLACE_WITH_NUMBER:** Constant representing the mutation of replacing the value with a number.
 * **REPLACE_WITH_STRING:** Constant representing the mutation of replacing the value with a string.
 * **REPLACE_WITH_BOOL:** Constant representing the mutation of replacing the value with a boolean.
 
-The NumberToInvalid class is fundamental for evaluating how a system responds when a number-type parameter receives invalid values, ensuring comprehensive testing and a robustness assessment of the system.
+The **IntegerToInvalid **class is fundamental for evaluating how a system responds when an integer-type parameter receives invalid values, ensuring comprehensive testing and a robustness assessment of the system.
 
 #### NumberToInvalid 
 

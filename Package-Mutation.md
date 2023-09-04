@@ -289,5 +289,32 @@ The **StringToInvalid** class has the functionality to mutate a string-type para
 
 The StringToInvalid class is essential for evaluating how a system responds when a string-type parameter receives invalid values, ensuring comprehensive testing and a robustness assessment of the system.
 
+#### AbstractToInvalidOperator
+
+This class is a core component for mutating parameters during software testing. It allows for the introduction of invalid values into parameters to assess system behavior under adverse conditions.
+
+**Methods:**
+
+1. **mutate(TestCase tc, OpenAPIParameter param, String[] mutations):** This method facilitates test case mutation by introducing invalid values into a parameter. Parameters include:
+
+    * **tc:** The test case to be mutated. It is important to note that if the mutation is applied, the original tc object will be altered. Therefore, it is advisable to clone the test case before calling this method.
+
+    * **param:** The parameter intended for mutation.
+
+    * ** mutations:** An array of strings representing the types of mutations to apply to the parameter.
+
+    * **Returns:** A description of the applied mutation. Returns an empty string if no mutation is applied.
+
+1. **private static String getMutationMessage(String mutation, OpenAPIParameter param, TestCase tc, String newValue):** This internal method generates a descriptive message about the applied mutation. It is used by the mutate method to provide clear information about the performed mutations. Parameters include:
+
+    * **mutation:** A string indicating the type of mutation.
+
+    * **param:** The parameter being mutated.
+
+    * **tc:** The test case being mutated.
+
+    * **newValue:** The new value assigned to the parameter (may be null in certain cases).
+
+The AbstractToInvalidOperator class is fundamental for assessing how a system responds when parameters receive invalid values. It supports comprehensive testing and robustness evaluation of the system under test. Developers can extend this class to implement specific mutation operators tailored to their testing requirements.
 
 Each class and package plays a significant role in the RESTest mutation process, enabling mutations in OpenAPI specifications and test cases, thus enhancing the robustness and reliability of software tests based on OpenAPI.

@@ -175,6 +175,22 @@ The RemoveRequiredParameter class is crucial for evaluating how a system respond
 
 This package contains specialized classes for generating invalid values for parameters for testing purposes.
 
+#### InvalidParameterValue
+
+This class, part of the package es.us.isa.restest.mutation.operators.invalidvalue, is designed to insert invalid values into parameters during software testing. It allows introducing values that do not adhere to parameter constraints to evaluate how the system behaves under such adverse conditions.
+
+**Methods:**
+
+* **mutate(TestCase tc, Operation specOperation):** This method attempts to insert an invalid value into a parameter of a test case. For example, it can insert a string value into an integer parameter. The parameters include:
+
+    * **tc:** The test case to be mutated. Please note that if the mutation is applied, the original tc object will be modified. Therefore, it's recommended to clone the test case before calling this method.
+
+    * **specOperation:** The OpenAPI operation related to the test case. This is necessary to extract all the required parameters.
+
+    * **Returns:** A description of the applied mutation or an empty string if no mutation is applied.
+
+The InvalidParameterValue class is essential for evaluating how a system responds when its parameters receive invalid values. It supports comprehensive testing and robustness assessment of the system under test. Developers can use this class to insert various types of invalid values into parameters, facilitating thorough testing of the system's behavior in adverse scenarios.
+
 #### BooleanToInvalid 
 
 The **BooleanToInvalid** class has the functionality to mutate a boolean parameter by assigning it an invalid value, which can be a string, an integer, or a double.

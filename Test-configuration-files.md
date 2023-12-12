@@ -26,9 +26,7 @@
    1. [BoundaryNumber](#boundarynumber)
    1. [RandomBoundaryNumber](#randomboundarynumber)
    1. [FuzzingDictionary](#fuzzingdictionary)
-   1. [BodyGenerator](#bodygenerator)
-   1. [ParameterGenerator](#parametergenerator)
-   1. [DataMatching ](#datamatching)
+   1. [Stateful Generator](#stateful-generator)
    1. [SemanticGenerator (ARTE)](#semanticgenerator-arte)
 
 ## Test configuration files

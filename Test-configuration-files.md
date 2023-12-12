@@ -837,73 +837,80 @@ Same as [BoundaryNumber](#boundarynumber), but it uses a [RandomInputValue](#ran
 ````
 ### FuzzingDictionary 
 
-El FuzzingDictionary es un generador de utilidades diseñado para proporcionar valores de fuzzing utilizados en pruebas de API. Proporciona una variedad de valores para diferentes tipos de datos que son especialmente útiles para realizar pruebas de borde y escenarios de casos límite en API que aceptan diversos tipos de datos.
+The FuzzingDictionary is a utility generator designed to provide fuzzing values used in API testing. It offers a range of values for different data types, particularly useful for conducting boundary tests and scenarios involving edge cases in APIs that accept various data types.
 
-No hay parámetros de configuración directos para esta clase, ya que utiliza un diccionario predefinido para obtener los valores de fuzzing para cada tipo de dato.
-
-
-### BodyGenerator 
-
-El BodyGenerator es un generador de utilidades diseñado para proporcionar datos de cuerpos de solicitud utilizados en pruebas de API con escenarios de estado. Genera nodos JsonNode que representan cuerpos de solicitud válidos para operaciones API específicas.
-
-#### Example
+There are no direct configuration parameters for this class, as it utilizes a predefined dictionary to retrieve fuzzing values for each data type.
 
 
-````yaml
-...
+### Stateful Generator
 
-      testParameters:
-        - name: body
-          in: body
-          weight: null
-          generators:
-          - valid: true
-            type: BodyGenerator
-            genParameters:
-              - name: defaultValue
-                values:
-                  - "{\"id\":\"c1\",\"userName\":\"josedelpino\",\"text\":\"I love Spotify\"\
-                    ,\"date\":\"2013-04-16T20:44:53.950\",\"type\":\"Review\"}"
-                objectValues: null
+These data generators are primarily designed to make calls to an API to retrieve dynamic information and selectively collect relevant fields from the obtained responses. In this process, four main classes are involved: DataMatching, BodyGenerator, ParameterGenerator, and TestDataGeneratorFactory, with the latter encompassing all data generators.
 
-...
-````
+The process can be described in several steps:
 
-***
+First, make API calls. Upon receiving responses, the generators identify and select specific fields they consider relevant. For example, if a response contains the "name" field, that field is chosen for collection along with other data like surname and address, which could be useful as parameters in future calls.
+
+The collected information is stored in a structured manner in a JSON file, acting as a data repository that can be queried later. Each key in the file is associated with a response field, and the value is the corresponding information for that field. Practically, the collection is done diligently, extracting information from the API-provided responses. If a response includes a "customer" field along with details like address and street, this data is stored comprehensively.
+
+When a subsequent API call requires specific parameters, the generators use the previously stored information. For instance, if a "name" parameter is needed in a call, the previously collected "name" field is used to provide dynamic data for that call.
+
+Once the data is collected, the DataMatching class comes into play to effectively leverage this information. Its main function is to match a parameter name and extract relevant information from the generated JSON file.
+
+DataMatching class implements various heuristics to extract information accurately.
+
+One heuristic involves exact matches. If a parameter is called "Name and Surname" and a response contains a field called "name and surname," the information is securely extracted from that file.
+
+Besides exact matches, other heuristics are used to maximize effectiveness. One option is to look for a parameter name and an operation that is the same. For example, if there is an operation to get books and it returns a field called "title," that title is specifically searched in the responses of that operation.
+
+Another option is to look for the same parameter name in different operations. For instance, if there is an operation called "search movies" with a parameter named "title," relevant information could be extracted from that operation.
+
+The third option is to search for a similar parameter name but within the same operation. This is useful when parameter names are not identical but share similarities, like "titles" and "title."
+
+The fourth option is to search for a similar parameter name but in a different operation.
+
+The fifth option involves searching for information within nested objects in JSON responses. For example, if a response returns an object that includes "data.commets.id," "comments.id" is specifically searched as a parameter name to extract information. The next step would be to search only with "id."
+
+Therefore, the DataMatching class is used both to obtain parameters and to build complete JSONs. If you want to find a single parameter, you only need to perform this process once. However, if you want to build a complete JSON, such as for creating an HTTP request, you would have to apply this process to each property of the JSON.
+
+The ParameterGenerator and BodyGenerator classes play specific roles in this context. ParameterGenerator searches the JSON for a valid parameter name to use in constructing requests. You have the option to specify some parameters, like an alternative parameter name or an alternative operation name. This option is especially useful when the web API uses nondescriptive parameter names, such as just the letter 't.' In this case, you can manually specify an alternative name, like 'title,' for the generator to search using that name instead of the letter 't.' This allows finding data that would not otherwise be obtained using only the letter 't,' and the same applies to operations.
+
+Applying heuristics to a single parameter is quite straightforward. However, when building a JSON, this process must be carried out for each property of the JSON, making it more complex. Some properties of the JSON may not have data in the collected information, and this is where the BodyGenerator class comes into play.
+
+In cases where no data is found for certain properties of the JSON, this class manages that situation. It first attempts to extract data from existing sources. If it doesn't find data, depending on the type of property, it employs different strategies. For example, it may extract information from examples defined in the OpenAPI, which allows specifying examples for properties. It also tries to obtain default values.
+
+If none of these methods work, the BodyGenerator class generates random data to fill in those properties. This is where it becomes clever, generating random strings, values like random numbers, random dates, random names, etc. Essentially, it dynamically and flexibly fills the properties of the JSON without specific data.
 
 
-### ParameterGenerator 
 
-The ParameterGenerator is a utility generator designed to provide parameter values used in stateful API testing scenarios. It generates JsonNode nodes that represent valid parameter values for specific API operations.
+Therefore, if we include one of these generators, ParameterGenerator or BodyGenerator, in the configuration file. For instance, for an operation in the Spotify API:
 
-#### Example
-
-
-````yaml
-...
-
-testParameters:
-    - name: id
+```
+  - testPath: "/playlists/{playlist_id}/images"
+    operationId: endpoint-get-playlist-cover
+    method: get
+    testParameters:
+    - name: playlist_id
       in: path
       weight: null
       generators:
-      - valid: true
-        type: ParameterGenerator
-        genParameters: []
-#        - name: defaultValue
-#          values:
-#          - c1
+        - type: ParameterGenerator
+          genParameters:
+            - name: altParamName
+              values:
+                - playlists.items.id
+            - name: altOperationPath
+              values:
+                - /search
+          valid: true
+    expectedResponse: 200
+```
 
-...
-````
+The generator will have gathered a set of identifiers for playlists that it can use to conduct tests on this operation.
 
-***
+```
+"playlists.items.id":["3jWDSsEMaUgT7K01Dy1QyM","2kHYfIaiQGooI56As7l944","3PFFCA28AuP4JAQlqVWvz3","6TzGtw9xGfTJUtcfPkx7Tk","1NqgQkGjdf7ZjrHkFeGFVX","7k96QQHhW9zq6ODuO4Ct8J","4Eionm84gYgPceOTPhoVr8","6P4T6rWUTYdpdqMqOx17qG","7vWyzynFn9p0SE2ecLRADP","3SycXhaNehrcEQfXpia6GU","42jWb0YUZIL8pQcWmss4rQ","6wQLrKs05DmbAnj7DXVvR4","3hQyzpcmxjvbyLfcH8RoMq","22SVwIfcZcwxmvZlbwlRSq","4RQjglgHCCtP29b13W5btq","7pX1EBSYsHeKDjg6X59LGa","3Z3Ra7k4ZEDFLENNHGJOAX","37i9dQZF1DWXtn4mSM1Su9","2j1scUancgopc8qJnlazzU","7nGvOp1wSzt3kaHpTNok29","6ul83gIgwGdPERbyQesmLh","3CvJ0YpOASDhNMfuO1WueL","6OyWlWooBxAXeTSrDTlFEj","6rjgZRvblUPscX7S7utzaE","1esymgxzpJkVHUaoHHnDUo","0xCZoO23OPe5J86f2190KF","3zeEzhqmdlgNbDLEinRtNe","7sya9DpzsSBpvs1r459jXo","6v95e9rx9XsNmkJWHUUMKr","1BTQIQzrBRpodBBLVJl1mm","1IgmB2vvKUqpLxDV01rQwn","7iaGdSUOyqVwLQ6xg23APf","5O9xqQ9RxkYJjiHQZRegbg","5AUcpSBu07Zo1HvyH43kMZ","6VBMZYNcBpXC8yZ1M1xzyx","3W4sI001lnGBqQOqxR8EKN","6t56VTgWHP7spkZ5tdNWSv","6pb4KOOmQ3lIC559nJzbR1","69XcyrSB1lMvTbmeMxSBhT","6fnpbiKatyuUX3pMIt8cnc","4TDLin4UdDnZRgXHpYd7Hn","12kOjDWmeZj6qzBC6XvJKL","02qFUHWlx7qreMsrrSqNot","2b9fLC8gUIjX6en3MEzpUM","3rusLGSx45XygFv9mgt6SU","2TrgpCqD1ICvgRheqRohmx","0E890F3zCCGFba7jMPemfu"]
 
-### DataMatching 
-
-The DataMatching class is a utility used by BodyGenerator and ParameterGenerator. Its purpose is to extract a potentially valid value for a parameter from a dictionary of values based on the operation method, operation path, and parameter name. This class is essential for providing valid values for parameters of specific API operations.
-
-
+```
 ### SemanticGenerator (ART)
 RESTest supports the automatic generation of realistic input values for the parameters of an API by using **ART** (Automated generation of Realistic Test inputs), an approach that generates these realistic values by applying Natural Language Processing (NLP), search-based and knowledge extraction techniques.
 

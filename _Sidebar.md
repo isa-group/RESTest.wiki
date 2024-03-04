@@ -10,3 +10,4 @@
     1. [Test writers](https://github.com/isa-group/RESTest/wiki/Test-writers)
     1. [Workflow steps](https://github.com/isa-group/RESTest/wiki/Workflow-steps)
     1. [Conventions and good practices](https://github.com/isa-group/RESTest/wiki/Conventions-and-good-practices)
+1. [RESTest Command-Line Interface (CLI)](https://github.com/isa-group/RESTest/wiki/Developer's-guide)

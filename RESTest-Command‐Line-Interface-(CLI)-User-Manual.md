@@ -15,3 +15,14 @@ To install and use the RESTest CLI, follow these steps:
     ```
       java -jar restest-cli.jar [options]
     ```
+
+# Usage
+
+The RESTest CLI supports various options for interacting with the system. Here are the available options: 
+
+  
+* **-h, --help:** Display help information about available options and usage. 
+* **-o, --openapi [path]:** Generates and executes a series of tests based on an OpenAPI file. 
+* **-c, --create-conf [path]:** Generate a test configuration file from the provided OpenAPI file. 
+* **-g, --generate [path]:** Generate test cases based on the provided configuration file. 
+* **-e, --execute [path]:** Execute the test cases defined in the provided configuration file. 

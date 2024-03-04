@@ -3,6 +3,7 @@
 1. [User manual](https://github.com/isa-group/RESTest/wiki/User-manual)
     1. [Inter-parameter dependencies](https://github.com/isa-group/RESTest/wiki/Inter-parameter-dependencies)
     1. [Test configuration files](https://github.com/isa-group/RESTest/wiki/Test-configuration-files)
+    1. [Allure Reports](https://github.com/isa-group/RESTest/wiki/Allure-Reports)
     1. [RESTest configuration files](https://github.com/isa-group/RESTest/wiki/RESTest-configuration-files)
 1. [Developer's guide](https://github.com/isa-group/RESTest/wiki/Developer's-guide)
     1. [Test data generators](https://github.com/isa-group/RESTest/wiki/Test-data-generators)

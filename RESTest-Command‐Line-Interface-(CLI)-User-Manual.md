@@ -12,4 +12,4 @@ To install and use the RESTest CLI, follow these steps:
 * Navigate to the root directory of the project. 
 * Execute the following command to run the RESTest CLI: 
   
-    '''java -jar restest-cli.jar [options] '''
+    ```java -jar restest-cli.jar [options]```
